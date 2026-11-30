@@ -100415,6 +100415,12 @@ function setMode(mode) {
   if (_modeMaleBtn) _modeMaleBtn.classList.toggle('active', mode === 'male');
   const _maleStripEl = document.getElementById('maleStrip');
   if (_maleStripEl) _maleStripEl.style.display = mode === 'male' ? 'flex' : 'none';
+  // When leaving male mode — remove injected pose UI elements so they don't show in other modes
+  if (mode !== 'male') {
+    const _msr = document.getElementById('malePoseSrcRow');   if (_msr) _msr.remove();
+    const _mcf = document.getElementById('malePoseCatFilter'); if (_mcf) _mcf.remove();
+    window._malePoseCat = null; window._malePoseOffset = 0;
+  }
   const _tabBodyBtn = document.getElementById('tabBtnBody');
   if (_tabBodyBtn) _tabBodyBtn.style.display = mode === 'male' ? '' : 'none';
   // In male mode — show only: loc, outfit, hair, pose, body; hide all others
@@ -101277,6 +101283,13 @@ function renderPoseList() {
   if (_currentMode === 'mr') { renderMrPoseTab(); return; }
   if (_currentMode === 'mag') { renderMagPoseTab(); return; }
   if (_currentMode === 'male') { renderMaleTab('pose'); return; }
+  // Restore main-mode pose controls in case they were hidden by male mode
+  const _ps = document.getElementById('poseSearch');
+  if (_ps) _ps.style.display = '';
+  const _pl = document.getElementById('poseList');
+  if (_pl) { const _leg = _pl.parentNode.querySelector('.legend'); if (_leg) _leg.style.display = ''; }
+  const _cp = document.getElementById('custom-pose');
+  if (_cp && _cp.closest('.custom-block')) _cp.closest('.custom-block').style.display = '';
   const el = document.getElementById('poseList');
   const item = (state.loc !== null && state.loc !== -1) ? LOC[state.loc] : null;
   if (!item) {
@@ -139747,6 +139760,14 @@ function renderMaleHairTab() {
 function renderMalePoseTab() {
   const el = document.getElementById('poseList');
   if (!el) return;
+
+  // Hide main-mode pose controls (search, kind filter) — they call renderPoseList() and would overwrite
+  const poseSearch = document.getElementById('poseSearch');
+  if (poseSearch) poseSearch.style.display = 'none';
+  const poseLegend = el.parentNode.querySelector('.legend');
+  if (poseLegend) poseLegend.style.display = 'none';
+  const customPoseMain = document.getElementById('custom-pose');
+  if (customPoseMain) customPoseMain.closest('.custom-block') && (customPoseMain.closest('.custom-block').style.display = 'none');
 
   // — Photo source cards (Как на первом/втором/третьем фото) —
   let srcRow = document.getElementById('malePoseSrcRow');
