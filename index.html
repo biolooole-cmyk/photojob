@@ -563,6 +563,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <button class="mode-btn" id="modeMain" onclick="setMode('main')">⚙️ Основной</button>
   <button class="mode-btn active" id="modeMr" onclick="setMode('mr')">✨ Мультиреф</button>
   <button class="mode-btn" id="modeMag" onclick="setMode('mag')">🪄 Magnific</button>
+  <button class="mode-btn" id="modeMale" onclick="setMode('male')">👨 Мужское</button>
 </div>
 <div id="refPicker" class="ref-picker">
   <div class="ref-picker-col">
@@ -732,6 +733,23 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   </div>
   <textarea id="mag-comments" placeholder="💬 Комментарии — добавятся в начало промпта..." oninput="updatePrompt()"></textarea>
 </div>
+<div id="maleStrip" style="display:none;flex-direction:column;gap:4px;padding:4px 0 2px;border-top:2px solid #0ea5e9;margin-top:2px;flex-shrink:0">
+  <div class="mr-base-row">
+    <span class="mr-base-label">Лицо и волосы с:</span>
+    <button class="mr-base-btn active" id="maleFaceSrc_none" onclick="setMaleFaceSource(null)">✕ Не с фото</button>
+    <button class="mr-base-btn" id="maleFaceSrc_p1" onclick="setMaleFaceSource('p1')">📷 Первое фото</button>
+    <button class="mr-base-btn" id="maleFaceSrc_p2" onclick="setMaleFaceSource('p2')">📸 Второе фото</button>
+    <button class="mr-base-btn" id="maleFaceSrc_p3" onclick="setMaleFaceSource('p3')">🖼 Третье фото</button>
+  </div>
+  <div class="mr-base-row">
+    <span class="mr-base-label">Ракурс с:</span>
+    <button class="mr-base-btn active" id="malePoseSrc_none" onclick="setMalePoseSource(null)">✕ Новый ракурс</button>
+    <button class="mr-base-btn" id="malePoseSrc_p1" onclick="setMalePoseSource('p1')">📷 Первое фото</button>
+    <button class="mr-base-btn" id="malePoseSrc_p2" onclick="setMalePoseSource('p2')">📸 Второе фото</button>
+    <button class="mr-base-btn" id="malePoseSrc_p3" onclick="setMalePoseSource('p3')">🖼 Третье фото</button>
+  </div>
+  <textarea id="male-comments" placeholder="💬 Комментарии — добавятся в начало промпта..." oninput="updatePrompt()"></textarea>
+</div>
 <div class="tab-nav" id="tabNav">
   <button class="tab-btn active" data-tab="loc" onclick="switchTab('loc',this)">📍 Локация</button>
   <button class="tab-btn" data-tab="makeup" onclick="switchTab('makeup',this)">💄 Макияж</button>
@@ -744,6 +762,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
   <button class="tab-btn" data-tab="extras" onclick="switchTab('extras',this)">✨ Допы</button>
   <button class="tab-btn" data-tab="photo" onclick="switchTab('photo',this)">📸 Фото стиль</button>
   <button class="tab-btn" data-tab="video-prompts" onclick="switchTab('video-prompts',this)">🎬 Видео</button>
+  <button class="tab-btn" data-tab="body" id="tabBtnBody" style="display:none" onclick="switchTab('body',this)">💪 Тело</button>
 </div>
 
 <div class="tab-content">
@@ -921,6 +940,14 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <div class="sec">
       <div class="sec-label">🛏 Сексуальные позы на кровати <span style="font-size:10px;color:#bbb;font-weight:400;text-transform:none;letter-spacing:0">— верхняя часть тела, флиртующие и кокетливые</span></div>
       <div id="sexy-list" class="choice-group"></div>
+    </div>
+  </div>
+
+  <!-- MALE BODY TAB -->
+  <div class="tab-pane" id="tab-body">
+    <div class="sec">
+      <div class="sec-label">💪 Тело — с какого фото</div>
+      <div id="bodyList" class="choice-group"></div>
     </div>
   </div>
 
@@ -100378,6 +100405,12 @@ function setMode(mode) {
   if (_magStripEl) _magStripEl.style.display = mode === 'mag' ? 'flex' : 'none';
   const _modeMagBtn = document.getElementById('modeMag');
   if (_modeMagBtn) _modeMagBtn.classList.toggle('active', mode === 'mag');
+  const _modeMaleBtn = document.getElementById('modeMale');
+  if (_modeMaleBtn) _modeMaleBtn.classList.toggle('active', mode === 'male');
+  const _maleStripEl = document.getElementById('maleStrip');
+  if (_maleStripEl) _maleStripEl.style.display = mode === 'male' ? 'flex' : 'none';
+  const _tabBodyBtn = document.getElementById('tabBtnBody');
+  if (_tabBodyBtn) _tabBodyBtn.style.display = mode === 'male' ? '' : 'none';
   const vpEl = document.getElementById('videoPane');
   if (vpEl) { vpEl.style.display = mode === 'video' ? 'flex' : 'none'; if (mode === 'video') renderVideoPane(); }
   const tabContent = document.querySelector('.tab-content');
@@ -100404,6 +100437,11 @@ function setMode(mode) {
     const activeBtn = document.querySelector('.tab-btn.active');
     const tabId = activeBtn ? activeBtn.getAttribute('data-tab') : 'loc';
     renderMagTab(tabId);
+  }
+  if (mode === 'male') {
+    const activeBtn = document.querySelector('.tab-btn.active');
+    const tabId = activeBtn ? activeBtn.getAttribute('data-tab') : 'loc';
+    renderMaleTab(tabId);
   }
   if (mode !== 'video') updatePrompt();
 }
@@ -100778,6 +100816,7 @@ function switchTab(id, btn) {
   btn.classList.add('active');
   if (_currentMode === 'mr') { renderMrTab(id); return; }
   if (_currentMode === 'mag') { renderMagTab(id); return; }
+  if (_currentMode === 'male') { renderMaleTab(id); return; }
   // always re-render data tabs on switch so they're fresh
   if (id === 'makeup') renderMakeupList();
   if (id === 'outfit') renderOutfitList();
@@ -101199,6 +101238,7 @@ function renderOutfitList() {
 function renderPoseList() {
   if (_currentMode === 'mr') { renderMrPoseTab(); return; }
   if (_currentMode === 'mag') { renderMagPoseTab(); return; }
+  if (_currentMode === 'male') { renderMaleTab('pose'); return; }
   const el = document.getElementById('poseList');
   const item = (state.loc !== null && state.loc !== -1) ? LOC[state.loc] : null;
   if (!item) {
@@ -101622,7 +101662,7 @@ function updateProgress() {
 // ═══════════════════════════════════════════════════════════════════════════
 function updatePrompt() {
   try {
-    if (_currentMode === 'mr') { _updateMrPrompt(); } else if (_currentMode === 'mag') { _updateMagPrompt(); } else { _updatePrompt(); }
+    if (_currentMode === 'mr') { _updateMrPrompt(); } else if (_currentMode === 'mag') { _updateMagPrompt(); } else if (_currentMode === 'male') { _updateMalePrompt(); } else { _updatePrompt(); }
     saveState();
   } catch(e) {
     console.error('updatePrompt error:', e);
@@ -137135,6 +137175,208 @@ function _updateMagPrompt() {
   counter.textContent = prompt.length.toLocaleString('ru') + ' символов';
   _lastPrompt = prompt;
   copyBtn.disabled   = false;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MALE MODE
+// ═══════════════════════════════════════════════════════════════════════════
+
+let _male = {
+  faceSrc: null,  // p1/p2/p3 — which photo for face+hair
+  poseSrc: null,  // p1/p2/p3 — which photo for camera angle
+  loc:     null,  // p1/p2/p3
+  outfit:  null,  // p1/p2/p3
+  hair:    null,  // p1/p2/p3
+  pose:    null,  // p1/p2/p3
+  body:    null,  // p1/p2/p3
+};
+
+const MALE_PHOTO_SRC = {
+  p1: { label: '📷 Как на первом фото',   short: 'первое фото'  },
+  p2: { label: '📸 Как на втором фото',   short: 'второе фото'  },
+  p3: { label: '🖼 Как на третьем фото',  short: 'третье фото'  },
+};
+
+function setMaleFaceSource(src) {
+  _male.faceSrc = src;
+  ['none','p1','p2','p3'].forEach(k => {
+    const el = document.getElementById('maleFaceSrc_' + k);
+    if (el) el.classList.toggle('active', (src === null && k === 'none') || src === k);
+  });
+  updatePrompt();
+}
+
+function setMalePoseSource(src) {
+  _male.poseSrc = src;
+  ['none','p1','p2','p3'].forEach(k => {
+    const el = document.getElementById('malePoseSrc_' + k);
+    if (el) el.classList.toggle('active', (src === null && k === 'none') || src === k);
+  });
+  updatePrompt();
+}
+
+function renderMaleTab(tabId) {
+  if (tabId === 'loc')    { renderMaleLocTab();    return; }
+  if (tabId === 'outfit') { renderMaleOutfitTab(); return; }
+  if (tabId === 'hair')   { renderMaleHairTab();   return; }
+  if (tabId === 'pose')   { renderMalePoseTab();   return; }
+  if (tabId === 'body')   { renderMaleBodyTab();   return; }
+  // Other tabs: clear the list
+  const el = document.getElementById('locList') || document.getElementById('makeupList') || document.getElementById('outfitList') || document.getElementById('poseList');
+}
+
+function _maleSrcCards(el, field, labelsMap) {
+  el.innerHTML = '';
+  ['p1','p2','p3'].forEach(src => {
+    const d = document.createElement('div');
+    d.className = 'loc-item mr-src-card' + (_male[field] === src ? ' sel' : '');
+    d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">с фото</span>`;
+    d.addEventListener('click', () => {
+      _male[field] = (_male[field] === src) ? null : src;
+      _maleSrcCards(el, field, labelsMap);
+      updatePrompt();
+    });
+    el.appendChild(d);
+  });
+}
+
+function renderMaleLocTab() {
+  const el = document.getElementById('locList');
+  if (!el) return;
+  _maleSrcCards(el, 'loc', {});
+  if (document.getElementById('locCnt')) document.getElementById('locCnt').textContent = '3 вар.';
+}
+
+function renderMaleOutfitTab() {
+  const el = document.getElementById('outfitList');
+  if (!el) return;
+  _maleSrcCards(el, 'outfit', {});
+}
+
+function renderMaleHairTab() {
+  const el = document.getElementById('hairList');
+  if (!el) return;
+  _maleSrcCards(el, 'hair', {});
+}
+
+function renderMalePoseTab() {
+  const el = document.getElementById('poseList');
+  if (!el) return;
+  _maleSrcCards(el, 'pose', {});
+  if (document.getElementById('pzCnt')) document.getElementById('pzCnt').textContent = '3 вар.';
+}
+
+function renderMaleBodyTab() {
+  const el = document.getElementById('bodyList');
+  if (!el) return;
+  el.innerHTML = '';
+  ['p1','p2','p3'].forEach(src => {
+    const d = document.createElement('div');
+    d.className = 'loc-item mr-src-card' + (_male.body === src ? ' sel' : '');
+    d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">тело с фото</span>`;
+    d.addEventListener('click', () => {
+      _male.body = (_male.body === src) ? null : src;
+      renderMaleBodyTab();
+      updatePrompt();
+    });
+    el.appendChild(d);
+  });
+}
+
+function _updateMalePrompt() {
+  const out     = document.getElementById('promptOut');
+  const badge   = document.getElementById('promptBadge');
+  const counter = document.getElementById('promptCounter');
+  const copyBtn = document.getElementById('copyBtn');
+  if (!out || !badge || !counter || !copyBtn) return;
+
+  const comments = (document.getElementById('male-comments')?.value || '').trim();
+  const faceSrc  = _male.faceSrc;
+  const poseSrc  = _male.poseSrc;
+
+  const photoLabel = { p1: 'первого фото', p2: 'второго фото', p3: 'третьего фото' };
+  const photoRef   = { p1: 'первое фото',  p2: 'второе фото',  p3: 'третье фото'  };
+
+  let prompt = '';
+  if (comments) prompt += comments + '\n\n';
+
+  // — FACE SOURCE block —
+  if (faceSrc) {
+    prompt += `📷 FACE SOURCE — ${MALE_PHOTO_SRC[faceSrc].label.replace('📷 ','').replace('📸 ','').replace('🖼 ','')}\n\n`;
+    prompt += `**FACE & HAIR** → taken from the ${photoRef[faceSrc]}. Reproduce the man's facial features (face shape, eyes, nose, lips, jaw, skin tone, eyebrows, beard/stubble) and hair (color, length, style) with 100% fidelity from the ${photoRef[faceSrc]} — zero drift, zero reinterpretation.\n\n`;
+  }
+
+  // — BASE —
+  prompt += `Ultra-realistic hyperrealistic photograph of the EXACT SAME MAN from the reference photos. Shot on iPhone 15 Pro Max — maximum resolution, perfect autofocus locked on eyes, tack-sharp subject, authentic depth of field, zero motion blur, perfect exposure.
+
+STRICT 100% IDENTITY PRESERVATION is the HIGHEST PRIORITY above everything else. The generated man MUST be completely and unmistakably identical to the real man from the reference photos: same face shape, same eyes, same nose, same lips, same jaw, same skin tone, same beard/stubble, same hair. If identity is not preserved perfectly, the image has failed.
+
+The photo must feel COMPLETELY REAL — indistinguishable from an authentic casual smartphone photo. Natural light, unposed, spontaneous energy.
+
+CENTERING: The man is positioned exactly in the CENTER of the frame. He is the undisputed main subject; the frame is built entirely around him.
+
+SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT plastic, NOT airbrushed.`;
+
+  // — LOCATION —
+  if (_male.loc) {
+    prompt += `\n\nLOCATION: Use the exact same location and background as shown in the ${photoRef[_male.loc]}.`;
+  }
+
+  // — OUTFIT —
+  if (_male.outfit) {
+    prompt += `\n\nOUTFIT: Wear the exact same outfit (clothing, style, colors) as shown in the ${photoRef[_male.outfit]}.`;
+  }
+
+  // — HAIR —
+  if (_male.hair) {
+    prompt += `\n\nHAIR: Style the hair exactly as shown in the ${photoRef[_male.hair]}.`;
+  }
+
+  // — BODY —
+  if (_male.body) {
+    prompt += `\n\nBODY & PHYSIQUE: Reproduce the body type, build, and proportions exactly as shown in the ${photoRef[_male.body]}.`;
+  }
+
+  // — POSE / CAMERA ANGLE —
+  if (_male.pose || poseSrc) {
+    const posePh = _male.pose || poseSrc;
+    prompt += `\n\nPOSE & CAMERA ANGLE: Use the same pose and body language as shown in the ${photoRef[posePh]}.`;
+  }
+
+  // — FACE/HAIR block (if no separate faceSrc, still remind identity) —
+  if (!faceSrc) {
+    prompt += `\n\nFACE & IDENTITY: Preserve the man's exact facial identity from all reference photos — no reinterpretation, no alteration.`;
+  }
+
+  // — NEGATIVE —
+  prompt += `\n\nNEGATIVE PROMPT: painting, illustration, anime, CGI, 3D render, artificial skin, plastic skin, changed identity, different man, different person, bad anatomy, extra fingers, missing fingers, blurry, pixelated, studio photography, over-processed, text, watermark.`;
+
+  // Build visual blocks
+  const _mblocks = [
+    ...(comments ? [{ label: 'КОММЕНТАРИИ', text: comments }] : []),
+    ...(faceSrc  ? [{ label: 'ЛИЦО И ВОЛОСЫ С', text: `${MALE_PHOTO_SRC[faceSrc].label}` }] : []),
+    { label: 'BASE', text: `Ultra-realistic man photograph — 100% identity preservation.` },
+    ...(_male.loc    ? [{ label: 'ЛОКАЦИЯ',    text: `Как на ${photoRef[_male.loc]}` }]    : []),
+    ...(_male.outfit ? [{ label: 'ОДЕЖДА',     text: `Как на ${photoRef[_male.outfit]}` }] : []),
+    ...(_male.hair   ? [{ label: 'ПРИЧЁСКА',   text: `Как на ${photoRef[_male.hair]}` }]   : []),
+    ...(_male.body   ? [{ label: 'ТЕЛО',       text: `Как на ${photoRef[_male.body]}` }]   : []),
+    ...(_male.pose || poseSrc ? [{ label: 'ПОЗА / РАКУРС', text: `Как на ${photoRef[_male.pose || poseSrc]}` }] : []),
+  ];
+
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;');
+  out.innerHTML = _mblocks.map((b,i) => `
+    <div class="pblock" onclick="copyBlock(this,'${esc(b.label)}')" title="Нажми чтобы скопировать блок">
+      <span class="pblock-label">${esc(b.label)}</span>
+      <span class="pblock-text">${esc(b.text)}</span>
+      <span class="pblock-hint">📋 скопировать</span>
+    </div>${i < _mblocks.length-1 ? '<div class="pblock-sep"></div>' : ''}
+  `).join('');
+
+  badge.textContent = '✓ Готов к копированию';
+  badge.className   = 'badge-ready';
+  counter.textContent = prompt.length.toLocaleString('ru') + ' символов';
+  _lastPrompt = prompt;
+  copyBtn.disabled = false;
 }
 
 // ─── Magnific tab render functions ────────────────────────────────────────
