@@ -100411,6 +100411,29 @@ function setMode(mode) {
   if (_maleStripEl) _maleStripEl.style.display = mode === 'male' ? 'flex' : 'none';
   const _tabBodyBtn = document.getElementById('tabBtnBody');
   if (_tabBodyBtn) _tabBodyBtn.style.display = mode === 'male' ? '' : 'none';
+  // In male mode — show only: loc, outfit, hair, pose, body; hide all others
+  const _maleOnlyTabs = ['loc','outfit','hair','pose','body'];
+  const _allOtherTabs = ['makeup','camera','acc','hands','extras','photo','video-prompts','sexy'];
+  document.querySelectorAll('.tab-btn[data-tab]').forEach(b => {
+    const tab = b.getAttribute('data-tab');
+    if (mode === 'male') {
+      b.style.display = (_maleOnlyTabs.includes(tab) || tab === 'body') ? '' : 'none';
+    } else {
+      if (tab === 'body') b.style.display = 'none';
+      else b.style.display = '';
+    }
+  });
+  // If switching to male and active tab is not in maleOnlyTabs — switch to loc
+  if (mode === 'male') {
+    const activeTab = document.querySelector('.tab-btn.active');
+    const activeTabId = activeTab ? activeTab.getAttribute('data-tab') : null;
+    if (!activeTabId || !_maleOnlyTabs.includes(activeTabId)) {
+      const locBtn = document.querySelector('.tab-btn[data-tab="loc"]');
+      if (locBtn) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); locBtn.classList.add('active'); }
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      const locPane = document.getElementById('tab-loc'); if (locPane) locPane.classList.add('active');
+    }
+  }
   const vpEl = document.getElementById('videoPane');
   if (vpEl) { vpEl.style.display = mode === 'video' ? 'flex' : 'none'; if (mode === 'video') renderVideoPane(); }
   const tabContent = document.querySelector('.tab-content');
