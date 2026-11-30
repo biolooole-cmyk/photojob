@@ -139747,6 +139747,29 @@ function renderMaleHairTab() {
 function renderMalePoseTab() {
   const el = document.getElementById('poseList');
   if (!el) return;
+
+  // — Photo source cards (Как на первом/втором/третьем фото) —
+  let srcRow = document.getElementById('malePoseSrcRow');
+  if (!srcRow) {
+    srcRow = document.createElement('div');
+    srcRow.id = 'malePoseSrcRow';
+    srcRow.className = 'choice-group';
+    srcRow.style.marginBottom = '8px';
+    el.parentNode.insertBefore(srcRow, el);
+  }
+  srcRow.innerHTML = '';
+  ['p1','p2','p3'].forEach(src => {
+    const d = document.createElement('div');
+    d.className = 'loc-item mr-src-card' + (_male.pose === src ? ' sel' : '');
+    d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">поза с фото</span>`;
+    d.onclick = () => {
+      _male.pose = (_male.pose === src) ? null : src;
+      renderMalePoseTab();
+      updatePrompt();
+    };
+    srcRow.appendChild(d);
+  });
+
   // Category filter
   const MALE_POSE_CATS = [
     {k:'all',   l:'🔀 Все позы'},
