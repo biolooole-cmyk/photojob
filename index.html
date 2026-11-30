@@ -100412,7 +100412,7 @@ function setMode(mode) {
   const _tabBodyBtn = document.getElementById('tabBtnBody');
   if (_tabBodyBtn) _tabBodyBtn.style.display = mode === 'male' ? '' : 'none';
   // In male mode — show only: loc, outfit, hair, pose, body; hide all others
-  const _maleOnlyTabs = ['loc','outfit','hair','pose','body'];
+  const _maleOnlyTabs = ['loc','makeup','outfit','hair','pose','body'];
   const _allOtherTabs = ['makeup','camera','acc','hands','extras','photo','video-prompts','sexy'];
   document.querySelectorAll('.tab-btn[data-tab]').forEach(b => {
     const tab = b.getAttribute('data-tab');
@@ -137240,12 +137240,24 @@ function setMalePoseSource(src) {
 
 function renderMaleTab(tabId) {
   if (tabId === 'loc')    { renderMaleLocTab();    return; }
+  if (tabId === 'makeup') { renderMaleMakeupTab(); return; }
   if (tabId === 'outfit') { renderMaleOutfitTab(); return; }
   if (tabId === 'hair')   { renderMaleHairTab();   return; }
   if (tabId === 'pose')   { renderMalePoseTab();   return; }
   if (tabId === 'body')   { renderMaleBodyTab();   return; }
-  // Other tabs: clear the list
-  const el = document.getElementById('locList') || document.getElementById('makeupList') || document.getElementById('outfitList') || document.getElementById('poseList');
+}
+
+const MALE_NO_MAKEUP_TEXT = 'SKIN: completely bare, groomed skin — flawless, poreless, perfectly even-toned. The skin looks naturally perfect: smooth, hydrated, luminous from within. No visible product. FACE: clean-shaven or natural beard/stubble as in reference — groomed but completely natural. EYES: brows in their natural state — groomed but untouched by product.';
+
+function renderMaleMakeupTab() {
+  const el = document.getElementById('makeupList');
+  if (!el) return;
+  el.innerHTML = '';
+  const card = document.createElement('div');
+  card.className = 'card sel'; // always selected, non-interactive
+  card.style.cssText = 'pointer-events:none;opacity:1;border-color:var(--accent)';
+  card.innerHTML = '<div class="card-num">🫧 Идеальная кожа без макияжа — всегда активно</div>' + MALE_NO_MAKEUP_TEXT;
+  el.appendChild(card);
 }
 
 function _maleSrcCards(el, field, labelsMap) {
@@ -137340,6 +137352,9 @@ CENTERING: The man is positioned exactly in the CENTER of the frame. He is the u
 
 SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT plastic, NOT airbrushed.`;
 
+  // — SKIN / NO-MAKEUP — always active
+  prompt += `\n\nSKIN & GROOMING: ${MALE_NO_MAKEUP_TEXT}`;
+
   // — LOCATION —
   if (_male.loc) {
     prompt += `\n\nLOCATION: Use the exact same location and background as shown in the ${photoRef[_male.loc]}.`;
@@ -137379,6 +137394,7 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
     ...(comments ? [{ label: 'КОММЕНТАРИИ', text: comments }] : []),
     ...(faceSrc  ? [{ label: 'ЛИЦО И ВОЛОСЫ С', text: `${MALE_PHOTO_SRC[faceSrc].label}` }] : []),
     { label: 'BASE', text: `Ultra-realistic man photograph — 100% identity preservation.` },
+    { label: 'КОЖА / GROOMING', text: 'Идеальная кожа без макияжа — всегда активно' },
     ...(_male.loc    ? [{ label: 'ЛОКАЦИЯ',    text: `Как на ${photoRef[_male.loc]}` }]    : []),
     ...(_male.outfit ? [{ label: 'ОДЕЖДА',     text: `Как на ${photoRef[_male.outfit]}` }] : []),
     ...(_male.hair   ? [{ label: 'ПРИЧЁСКА',   text: `Как на ${photoRef[_male.hair]}` }]   : []),
