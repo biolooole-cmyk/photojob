@@ -100415,10 +100415,8 @@ function setMode(mode) {
   if (_modeMaleBtn) _modeMaleBtn.classList.toggle('active', mode === 'male');
   const _maleStripEl = document.getElementById('maleStrip');
   if (_maleStripEl) _maleStripEl.style.display = mode === 'male' ? 'flex' : 'none';
-  // When leaving male mode — remove injected pose UI elements so they don't show in other modes
+  // When leaving male mode — reset pose state
   if (mode !== 'male') {
-    const _msr = document.getElementById('malePoseSrcRow');   if (_msr) _msr.remove();
-    const _mcf = document.getElementById('malePoseCatFilter'); if (_mcf) _mcf.remove();
     window._malePoseCat = null; window._malePoseOffset = 0;
   }
   const _tabBodyBtn = document.getElementById('tabBtnBody');
@@ -139761,96 +139759,85 @@ function renderMalePoseTab() {
   const el = document.getElementById('poseList');
   if (!el) return;
 
-  // Hide main-mode pose controls (search, kind filter) — they call renderPoseList() and would overwrite
-  const poseSearch = document.getElementById('poseSearch');
-  if (poseSearch) poseSearch.style.display = 'none';
+  // Hide main-mode controls that would interfere or take up space
+  ['poseSearch','poseMultiHintR'].forEach(id => {
+    const x = document.getElementById(id); if (x) x.style.display = 'none';
+  });
   const poseLegend = el.parentNode.querySelector('.legend');
   if (poseLegend) poseLegend.style.display = 'none';
   const customPoseMain = document.getElementById('custom-pose');
-  if (customPoseMain) customPoseMain.closest('.custom-block') && (customPoseMain.closest('.custom-block').style.display = 'none');
+  if (customPoseMain && customPoseMain.closest('.custom-block')) customPoseMain.closest('.custom-block').style.display = 'none';
+
+  // Everything goes INSIDE el (poseList) so layout/scroll works correctly
+  el.innerHTML = '';
+  el.style.display = 'block';
+
+  const MALE_POSE_CATS = [
+    {k:'all',  l:'🔀 Все'},
+    {k:'cat1', l:'📸 Фотосессия'},
+    {k:'cat2', l:'👔 Костюм/рубашка'},
+    {k:'cat3', l:'🪞 В зеркале'},
+    {k:'cat4', l:'⚽ Спорт'},
+    {k:'cat5', l:'🤳 Селфи'},
+    {k:'cat6', l:'☠️ Bad Boy'},
+    {k:'cat7', l:'💐 Холостяк'},
+    {k:'cat8', l:'🤠 Ковбой'},
+  ];
+  if (!window._malePoseCat) window._malePoseCat = 'all';
 
   // — Photo source cards (Как на первом/втором/третьем фото) —
-  let srcRow = document.getElementById('malePoseSrcRow');
-  if (!srcRow) {
-    srcRow = document.createElement('div');
-    srcRow.id = 'malePoseSrcRow';
-    srcRow.className = 'choice-group';
-    srcRow.style.marginBottom = '8px';
-    el.parentNode.insertBefore(srcRow, el);
-  }
-  srcRow.innerHTML = '';
+  const srcSec = document.createElement('div');
+  srcSec.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;';
   ['p1','p2','p3'].forEach(src => {
     const d = document.createElement('div');
     d.className = 'loc-item mr-src-card' + (_male.pose === src ? ' sel' : '');
-    d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">поза с фото</span>`;
-    d.onclick = () => {
-      _male.pose = (_male.pose === src) ? null : src;
-      renderMalePoseTab();
-      updatePrompt();
-    };
-    srcRow.appendChild(d);
+    d.style.flex = '1';
+    d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">с фото</span>`;
+    d.onclick = () => { _male.pose = (_male.pose === src) ? null : src; renderMalePoseTab(); updatePrompt(); };
+    srcSec.appendChild(d);
   });
+  el.appendChild(srcSec);
 
-  // Category filter
-  const MALE_POSE_CATS = [
-    {k:'all',   l:'🔀 Все позы'},
-    {k:'cat1',  l:'📸 Фотосессия'},
-    {k:'cat2',  l:'👔 Костюм/рубашка'},
-    {k:'cat3',  l:'🪞 Фото в зеркале'},
-    {k:'cat4',  l:'⚽ Спорт'},
-    {k:'cat5',  l:'🤳 Селфи'},
-    {k:'cat6',  l:'☠️ Пират/Bad Boy'},
-    {k:'cat7',  l:'💐 Холостяк'},
-    {k:'cat8',  l:'🤠 Ковбой'},
-  ];
-  if (!window._malePoseCat) window._malePoseCat = 'all';
-  // Ensure filter row
-  let filterRow = document.getElementById('malePoseCatFilter');
-  if (!filterRow) {
-    filterRow = document.createElement('div');
-    filterRow.id = 'malePoseCatFilter';
-    filterRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px;';
-    el.parentNode.insertBefore(filterRow, el);
-  }
-  filterRow.innerHTML = '';
+  // — Category filter buttons —
+  const catRow = document.createElement('div');
+  catRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;';
   MALE_POSE_CATS.forEach(cat => {
     const btn = document.createElement('button');
-    btn.className = 'tab-btn' + (window._malePoseCat === cat.k ? ' active' : '');
-    btn.style.cssText = 'font-size:12px;padding:3px 8px;';
+    btn.className = 'mr-base-btn' + (window._malePoseCat === cat.k ? ' active' : '');
+    btn.style.cssText = 'font-size:11px;padding:2px 7px;';
     btn.textContent = cat.l;
     btn.onclick = () => { window._malePoseCat = cat.k; window._malePoseOffset = 0; renderMalePoseTab(); };
-    filterRow.appendChild(btn);
+    catRow.appendChild(btn);
   });
-  // Render poses
-  el.innerHTML = '';
+  el.appendChild(catRow);
+
+  // — Pose list —
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
-  // Show up to 50 at a time with Load More
   if (!window._malePoseOffset) window._malePoseOffset = 0;
   const PAGE = 50;
   const slice = filtered.slice(0, window._malePoseOffset + PAGE);
-  slice.forEach((pose, idx) => {
+  slice.forEach(pose => {
     const card = document.createElement('div');
     card.className = 'loc-item' + (_male.pose === pose.n ? ' sel' : '');
-    card.innerHTML = '<b>' + (pose.t || '') + '</b><span class="loc-cat" style="margin-left:4px;font-size:11px;">' + pose.n.substring(0, 80) + '...</span>';
+    card.style.cssText = 'flex-direction:column;align-items:flex-start;padding:6px 8px;';
+    card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + pose.n.substring(0, 90) + '…</span>';
     card.title = pose.n;
-    card.onclick = () => {
-      _male.pose = (_male.pose === pose.n) ? null : pose.n;
-      renderMalePoseTab();
-      updatePrompt();
-    };
+    card.onclick = () => { _male.pose = (_male.pose === pose.n) ? null : pose.n; renderMalePoseTab(); updatePrompt(); };
     el.appendChild(card);
   });
   if (slice.length < filtered.length) {
     const moreBtn = document.createElement('button');
-    moreBtn.className = 'tab-btn';
-    moreBtn.style.cssText = 'margin-top:8px;width:100%;';
-    moreBtn.textContent = `Загрузить ещё (${filtered.length - slice.length} поз осталось)`;
+    moreBtn.className = 'mr-base-btn';
+    moreBtn.style.cssText = 'margin-top:6px;width:100%;';
+    moreBtn.textContent = `Загрузить ещё ${Math.min(PAGE, filtered.length - slice.length)} (осталось ${filtered.length - slice.length})`;
     moreBtn.onclick = () => { window._malePoseOffset = (window._malePoseOffset||0) + PAGE; renderMalePoseTab(); };
     el.appendChild(moreBtn);
   }
-  // Reset offset on category change
+
+  // — Custom field —
   _maleEnsureCustomField(el, 'pose');
-  if (document.getElementById('pzCnt')) document.getElementById('pzCnt').textContent = filtered.length + ' поз';
+  const pzCnt = document.getElementById('pzCnt');
+  if (pzCnt) pzCnt.textContent = filtered.length + ' поз';
 }
 
 function renderMaleBodyTab() {
