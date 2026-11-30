@@ -137260,6 +137260,27 @@ function renderMaleMakeupTab() {
   el.appendChild(card);
 }
 
+const _MALE_CUSTOM_IDS = { loc:'custom-male-loc', outfit:'custom-male-outfit', hair:'custom-male-hair', pose:'custom-male-pose', body:'custom-male-body' };
+const _MALE_CUSTOM_PH  = {
+  loc:    'Свой вариант локации — добавится к выбранному фото. Например: "солнечный день", "городская улица"',
+  outfit: 'Свой вариант одежды — добавится к выбранному фото. Например: "классический костюм", "спортивный стиль"',
+  hair:   'Свой вариант причёски — добавится к выбранному фото. Например: "аккуратно зачёсаны", "взлохмаченные"',
+  pose:   'Свой вариант позы — добавится к выбранному фото. Например: "стоит прямо", "скрещенные руки"',
+  body:   'Свой вариант параметров тела — добавится к выбранному фото. Например: "спортивное телосложение"',
+};
+
+function _maleEnsureCustomField(containerEl, field) {
+  const id = _MALE_CUSTOM_IDS[field];
+  if (!id) return;
+  if (document.getElementById(id)) return; // already exists
+  const wrap = document.createElement('div');
+  wrap.className = 'custom-block';
+  wrap.style.marginTop = '10px';
+  wrap.innerHTML = `<div class="custom-label">✏️ Свой вариант</div>
+    <textarea class="custom-inp" id="${id}" placeholder="${_MALE_CUSTOM_PH[field] || 'Свой вариант...'}" oninput="updatePrompt()"></textarea>`;
+  containerEl.parentNode.appendChild(wrap);
+}
+
 function _maleSrcCards(el, field, labelsMap) {
   el.innerHTML = '';
   ['p1','p2','p3'].forEach(src => {
@@ -137273,6 +137294,7 @@ function _maleSrcCards(el, field, labelsMap) {
     });
     el.appendChild(d);
   });
+  _maleEnsureCustomField(el, field);
 }
 
 function renderMaleLocTab() {
@@ -137316,6 +137338,7 @@ function renderMaleBodyTab() {
     });
     el.appendChild(d);
   });
+  _maleEnsureCustomField(el, 'body');
 }
 
 function _updateMalePrompt() {
@@ -137352,33 +137375,50 @@ CENTERING: The man is positioned exactly in the CENTER of the frame. He is the u
 
 SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT plastic, NOT airbrushed.`;
 
+  // Read custom fields
+  const cLoc    = (document.getElementById('custom-male-loc')?.value    || '').trim();
+  const cOutfit = (document.getElementById('custom-male-outfit')?.value || '').trim();
+  const cHair   = (document.getElementById('custom-male-hair')?.value   || '').trim();
+  const cPose   = (document.getElementById('custom-male-pose')?.value   || '').trim();
+  const cBody   = (document.getElementById('custom-male-body')?.value   || '').trim();
+
   // — SKIN / NO-MAKEUP — always active
   prompt += `\n\nSKIN & GROOMING: ${MALE_NO_MAKEUP_TEXT}`;
 
   // — LOCATION —
-  if (_male.loc) {
-    prompt += `\n\nLOCATION: Use the exact same location and background as shown in the ${photoRef[_male.loc]}.`;
+  if (_male.loc || cLoc) {
+    let locText = _male.loc ? `Use the exact same location and background as shown in the ${photoRef[_male.loc]}.` : '';
+    if (cLoc) locText += (locText ? ' ' : '') + cLoc;
+    prompt += `\n\nLOCATION: ${locText}`;
   }
 
   // — OUTFIT —
-  if (_male.outfit) {
-    prompt += `\n\nOUTFIT: Wear the exact same outfit (clothing, style, colors) as shown in the ${photoRef[_male.outfit]}.`;
+  if (_male.outfit || cOutfit) {
+    let outText = _male.outfit ? `Wear the exact same outfit (clothing, style, colors) as shown in the ${photoRef[_male.outfit]}.` : '';
+    if (cOutfit) outText += (outText ? ' ' : '') + cOutfit;
+    prompt += `\n\nOUTFIT: ${outText}`;
   }
 
   // — HAIR —
-  if (_male.hair) {
-    prompt += `\n\nHAIR: Style the hair exactly as shown in the ${photoRef[_male.hair]}.`;
+  if (_male.hair || cHair) {
+    let hairText = _male.hair ? `Style the hair exactly as shown in the ${photoRef[_male.hair]}.` : '';
+    if (cHair) hairText += (hairText ? ' ' : '') + cHair;
+    prompt += `\n\nHAIR: ${hairText}`;
   }
 
   // — BODY —
-  if (_male.body) {
-    prompt += `\n\nBODY & PHYSIQUE: Reproduce the body type, build, and proportions exactly as shown in the ${photoRef[_male.body]}.`;
+  if (_male.body || cBody) {
+    let bodyText = _male.body ? `Reproduce the body type, build, and proportions exactly as shown in the ${photoRef[_male.body]}.` : '';
+    if (cBody) bodyText += (bodyText ? ' ' : '') + cBody;
+    prompt += `\n\nBODY & PHYSIQUE: ${bodyText}`;
   }
 
   // — POSE / CAMERA ANGLE —
-  if (_male.pose || poseSrc) {
+  if (_male.pose || poseSrc || cPose) {
     const posePh = _male.pose || poseSrc;
-    prompt += `\n\nPOSE & CAMERA ANGLE: Use the same pose and body language as shown in the ${photoRef[posePh]}.`;
+    let poseText = posePh ? `Use the same pose and body language as shown in the ${photoRef[posePh]}.` : '';
+    if (cPose) poseText += (poseText ? ' ' : '') + cPose;
+    prompt += `\n\nPOSE & CAMERA ANGLE: ${poseText}`;
   }
 
   // — FACE/HAIR block (if no separate faceSrc, still remind identity) —
