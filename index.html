@@ -735,6 +735,12 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 </div>
 <div id="maleStrip" style="display:none;flex-direction:column;gap:4px;padding:4px 0 2px;border-top:2px solid #0ea5e9;margin-top:2px;flex-shrink:0">
   <div class="mr-base-row">
+    <span class="mr-base-label">Работаем с:</span>
+    <button class="mr-base-btn active" id="maleBasePhoto_p1" onclick="setMaleBasePhoto('p1')">📷 Первое фото</button>
+    <button class="mr-base-btn" id="maleBasePhoto_p2" onclick="setMaleBasePhoto('p2')">📸 Второе фото</button>
+    <button class="mr-base-btn" id="maleBasePhoto_p3" onclick="setMaleBasePhoto('p3')">🖼 Третье фото</button>
+  </div>
+  <div class="mr-base-row">
     <span class="mr-base-label">Лицо и волосы с:</span>
     <button class="mr-base-btn active" id="maleFaceSrc_none" onclick="setMaleFaceSource(null)">✕ Не с фото</button>
     <button class="mr-base-btn" id="maleFaceSrc_p1" onclick="setMaleFaceSource('p1')">📷 Первое фото</button>
@@ -137205,13 +137211,14 @@ function _updateMagPrompt() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 let _male = {
-  faceSrc: null,  // p1/p2/p3 — which photo for face+hair
-  poseSrc: null,  // p1/p2/p3 — which photo for camera angle
-  loc:     null,  // p1/p2/p3
-  outfit:  null,  // p1/p2/p3
-  hair:    null,  // p1/p2/p3
-  pose:    null,  // p1/p2/p3
-  body:    null,  // p1/p2/p3
+  basePhoto: 'p1', // which photo is the main working base
+  faceSrc: null,   // p1/p2/p3 — which photo for face+hair
+  poseSrc: null,   // p1/p2/p3 — which photo for camera angle
+  loc:     null,   // p1/p2/p3
+  outfit:  null,   // p1/p2/p3
+  hair:    null,   // p1/p2/p3
+  pose:    null,   // p1/p2/p3
+  body:    null,   // p1/p2/p3
 };
 
 const MALE_PHOTO_SRC = {
@@ -137219,6 +137226,15 @@ const MALE_PHOTO_SRC = {
   p2: { label: '📸 Как на втором фото',   short: 'второе фото'  },
   p3: { label: '🖼 Как на третьем фото',  short: 'третье фото'  },
 };
+
+function setMaleBasePhoto(src) {
+  _male.basePhoto = src;
+  ['p1','p2','p3'].forEach(k => {
+    const el = document.getElementById('maleBasePhoto_' + k);
+    if (el) el.classList.toggle('active', src === k);
+  });
+  updatePrompt();
+}
 
 function setMaleFaceSource(src) {
   _male.faceSrc = src;
@@ -137348,9 +137364,10 @@ function _updateMalePrompt() {
   const copyBtn = document.getElementById('copyBtn');
   if (!out || !badge || !counter || !copyBtn) return;
 
-  const comments = (document.getElementById('male-comments')?.value || '').trim();
-  const faceSrc  = _male.faceSrc;
-  const poseSrc  = _male.poseSrc;
+  const comments  = (document.getElementById('male-comments')?.value || '').trim();
+  const basePhoto = _male.basePhoto || 'p1';
+  const faceSrc   = _male.faceSrc;
+  const poseSrc   = _male.poseSrc;
 
   const photoLabel = { p1: 'первого фото', p2: 'второго фото', p3: 'третьего фото' };
   const photoRef   = { p1: 'первое фото',  p2: 'второе фото',  p3: 'третье фото'  };
@@ -137358,10 +137375,14 @@ function _updateMalePrompt() {
   let prompt = '';
   if (comments) prompt += comments + '\n\n';
 
+  // — BASE PHOTO block —
+  prompt += `📷 WORKING BASE — ${MALE_PHOTO_SRC[basePhoto].label.replace(/^[^\s]+\s/,'')}\n\n`;
+  prompt += `The main subject is the EXACT SAME MAN as shown in the ${photoRef[basePhoto]}. Reproduce his identity with 100% fidelity — same face shape, same eyes, nose, lips, jaw, skin tone, beard/stubble, hair. This is the primary identity reference.\n\n`;
+
   // — FACE SOURCE block —
   if (faceSrc) {
-    prompt += `📷 FACE SOURCE — ${MALE_PHOTO_SRC[faceSrc].label.replace('📷 ','').replace('📸 ','').replace('🖼 ','')}\n\n`;
-    prompt += `**FACE & HAIR** → taken from the ${photoRef[faceSrc]}. Reproduce the man's facial features (face shape, eyes, nose, lips, jaw, skin tone, eyebrows, beard/stubble) and hair (color, length, style) with 100% fidelity from the ${photoRef[faceSrc]} — zero drift, zero reinterpretation.\n\n`;
+    prompt += `📷 FACE SOURCE — ${MALE_PHOTO_SRC[faceSrc].label.replace(/^[^\s]+\s/,'')}\n\n`;
+    prompt += `**FACE & HAIR** → taken from the ${photoRef[faceSrc]}. Reproduce the man's facial features and hair with 100% fidelity from the ${photoRef[faceSrc]} — zero drift, zero reinterpretation.\n\n`;
   }
 
   // — BASE —
