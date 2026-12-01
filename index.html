@@ -195,6 +195,8 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .pill-m{background:var(--blue-bg);color:var(--blue)}
 .pill-f{background:#fce7f3;color:#db2777}
 .pill-a{background:#ecfdf5;color:#059669}
+.pill-b{background:#eff6ff;color:#1d4ed8}
+.card.sel .pill-b{background:rgba(239,246,255,.25);color:#60a5fa}
 .card.sel .pill-s{background:rgba(254,243,199,.25);color:#fcd34d}
 .card.sel .pill-m{background:rgba(227,240,251,.25);color:#93c5fd}
 .card.sel .pill-f{background:rgba(252,231,243,.25);color:#f472b6}
@@ -136030,6 +136032,7 @@ const POSE_GROUPS = [
   { label: '🤳 Селфи',     key: 'selfie2', test: (n, k) => /селфи/i.test(n) || k === 'selfie' },
   { label: '🪞 Селфи в зеркале', key: 'mirror_selfie', test: (n, k) => (/селфи/i.test(n) || k === 'selfie') && /зеркал/i.test(n) },
   { label: '👖 Руки в карманах', key: 'pockets', test: n => /в кармане|в карманах/i.test(n) },
+  { label: '🛁 Ванная',         key: 'bathroom', test: (n, k) => k === 'bathroom' },
 ];
 
 const MR_PHOTO_SRC = {
@@ -136543,7 +136546,7 @@ function renderMrPoseTab() {
     const d = document.createElement('div');
     d.className = 'card' + (_mr.pose === i ? ' sel' : '');
     d.style.position = 'relative';
-    const pill = kind === 'selfie' ? '<span class="pill pill-s">📱 СЕЛФИ</span>' : kind === 'mirror' ? '<span class="pill pill-m">🪞 ЗЕРКАЛО</span>' : kind === 'flirt' ? '<span class="pill pill-f">💋 ФЛИРТ</span>' : kind === 'action' ? '<span class="pill pill-a">⚡ ДЕЙСТВИЕ</span>' : '';
+    const pill = kind === 'selfie' ? '<span class="pill pill-s">📱 СЕЛФИ</span>' : kind === 'mirror' ? '<span class="pill pill-m">🪞 ЗЕРКАЛО</span>' : kind === 'flirt' ? '<span class="pill pill-f">💋 ФЛИРТ</span>' : kind === 'action' ? '<span class="pill pill-a">⚡ ДЕЙСТВИЕ</span>' : kind === 'bathroom' ? '<span class="pill pill-b">🛁 ВАННАЯ</span>' : '';
     const copyTxt = (typeof opt === 'object' && opt.t) ? opt.t : text;
     d.innerHTML = `<div class="card-num">${pill}<button class="pose-copy-btn" title="Скопировать позу">📋</button></div>${text}`;
     d.querySelector('.pose-copy-btn').addEventListener('click', e => {
