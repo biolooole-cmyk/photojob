@@ -22926,7 +22926,6 @@ const LOC = [
     "Смотрит на ноготь или руку, оглянулась в камеру",
     "Застёгивает туфлю или поправляет ремешок, оглянулась"],
    bg:"Background: luxury hotel room, beautiful bedding, soft warm light — intimate high-end atmosphere. All attention on the woman."},
-,
   {n:"Положение тела: лежит в ванне на спине, бёдра приподняты над водой / Торс: выгнут дугой, грудь направлена вверх, живот втянут / Правая рука: вытянута вдоль края ванны, пальцы грациозно свисают / Левая рука: скользит по мокрому животу, ладонь на талии / Ноги: согнуты в коленях, ступни упираются в дно ванны, колени слегка разведены / Голова и взгляд: откинута назад, мокрые волосы разметались, подбородок высоко поднят / Движение (с водой): тело медленно поднимается из пены, капли стекают по груди / Взгляд: полуприкрытые глаза, взгляд из-под ресниц — чувственный, дразнящий",t:"BATHTUB LYING BACK-ARCH RISING FROM FOAM — nude woman lying in bathtub on her back, hips elevated above the water surface in a deep arch, chest pushed upward, stomach taut and hollowed. Right arm extended along the tub rim, fingers gracefully hanging over the porcelain edge. Left hand sliding across her wet stomach, palm resting at the waist. Legs bent at knees, feet pressed against the tub floor, knees slightly parted. Head thrown back over the tub rim, wet hair fanning out behind her, chin lifted high. Body slowly rising from the foam, rivulets streaming down her chest. Half-lidded eyes gazing from beneath long lashes — sensual, teasing.",s:"bathroom"},
   {n:"Положение тела: сидит на краю ванны, одна нога в воде, другая снаружи / Торс: развернут к камере, максимальный прогиб в пояснице, лопатки сведены / Правая рука: опирается на бортик ванны сзади, локоть прямой / Левая рука: скользит по мокрому бедру, пальцы изящно вытянуты / Ноги: левая нога погружена в воду, правая свободно свисает наружу / Голова и взгляд: наклонена вбок, взгляд искоса на камеру / Движение (с водой): капли стекают с погружённой ноги, рябь расходится / Взгляд: прямой, дерзкий, с лёгкой улыбкой на губах",t:"BATHTUB EDGE SIT ONE-LEG-IN — nude woman seated on the bathtub rim, one leg submerged in water, the other hanging freely outside. Torso turned toward camera with maximum lumbar arch, shoulder blades pulled together. Right arm propped on the tub edge behind her, elbow straight for support. Left hand gliding along her wet thigh, fingers elegantly extended. Left leg submerged, right leg hanging casually over the porcelain side. Head tilted sideways, gaze cutting sideways at the camera. Water droplets trailing down the submerged leg, ripples spreading. Direct, bold gaze with the faintest smile playing on her lips.",s:"bathroom"},
   {n:"Положение тела: лежит в ванне на животе, таз приподнят / Торс: грудь прижата к дну ванны, живот в воде, поясница выгнута вверх / Правая рука: вытянута вперёд, ладонь на краю ванны / Левая рука: согнута, подпирает подбородок / Ноги: прямые, ступни у края ванны, пятки в воздухе / Голова и взгляд: приподнята, подбородок на ладони / Движение (с водой): вода плещется вдоль тела, мыльная пена скользит по спине / Взгляд: кокетливый, прищуренный, взгляд снизу вверх",t:"BATHTUB PRONE HIPS-UP ARCH — nude woman lying face-down in the bathtub, pelvis elevated in a sweeping arch, chest pressed against the tub floor submerged, stomach in the water, lower back curved dramatically upward. Right arm extended forward, palm resting on the far tub rim. Left arm bent at elbow, hand cupping the chin in a languid prop. Legs straight and together, feet at the tub's near edge, heels lifted from the water. Head raised, chin resting on her left hand. Soapy foam drifting along her arched spine. Coquettish, narrowed-eye gaze directed upward at the camera.",s:"bathroom"},
@@ -136507,7 +136506,6 @@ const POSE_GROUPS = [
   { label: '🤳 Селфи',     key: 'selfie2', test: (n, k) => /селфи/i.test(n) || k === 'selfie' },
   { label: '🪞 Селфи в зеркале', key: 'mirror_selfie', test: (n, k) => (/селфи/i.test(n) || k === 'selfie') && /зеркал/i.test(n) },
   { label: '👖 Руки в карманах', key: 'pockets', test: n => /в кармане|в карманах/i.test(n) },
-  { label: '🛁 Ванная',         key: 'bathroom', test: (n, k) => k === 'bathroom' },
 ];
 
 const MR_PHOTO_SRC = {
@@ -137050,6 +137048,48 @@ function renderMrPoseTab() {
   el.appendChild(frag);
   const shown = toShow.length;
   const total = filteredPoses.length;
+
+  // ── 🛁 Ванная — dedicated bathroom section ──────────────────────────────────
+  if (!_poseHypType && !activeGroup && !q) {
+    const bathPoses = SPECIAL_POSES.map((p, i) => ({p, i})).filter(({p}) => typeof p === 'object' && p.s === 'bathroom');
+    if (bathPoses.length > 0) {
+      const bathHdr = document.createElement('div');
+      bathHdr.style.cssText = 'margin-top:14px;padding:8px 10px;background:linear-gradient(135deg,#1e3a5f,#1e40af);border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;';
+      const expanded = window._mrBathExpanded;
+      bathHdr.innerHTML = `<span style="font-size:13px;font-weight:700;color:#93c5fd;letter-spacing:.4px">🛁 ВАННАЯ — ${bathPoses.length} поз</span><span style="color:#93c5fd;font-size:16px">${expanded ? '▲' : '▼'}</span>`;
+      bathHdr.onclick = () => { window._mrBathExpanded = !window._mrBathExpanded; renderMrPoseTab(); };
+      el.appendChild(bathHdr);
+      if (expanded) {
+        const PAGE_B = 50;
+        if (!window._mrBathOffset) window._mrBathOffset = 0;
+        const slice = bathPoses.slice(0, window._mrBathOffset + PAGE_B);
+        const bathFrag = document.createDocumentFragment();
+        slice.forEach(({p, i}) => {
+          const d = document.createElement('div');
+          d.className = 'card' + (_mr.pose === i ? ' sel' : '');
+          d.style.position = 'relative';
+          const copyTxt = p.t || p.n;
+          d.innerHTML = `<div class="card-num"><span class="pill pill-b">🛁 ВАННАЯ</span><button class="pose-copy-btn" title="Скопировать позу">📋</button></div>${p.n}`;
+          d.querySelector('.pose-copy-btn').addEventListener('click', ev => {
+            ev.stopPropagation();
+            navigator.clipboard.writeText(copyTxt).then(() => { ev.currentTarget.textContent='✅'; setTimeout(()=>{ev.currentTarget.textContent='📋';},1500); });
+          });
+          d.addEventListener('click', () => { _mr.pose = (_mr.pose === i) ? null : i; renderMrPoseTab(); updatePrompt(); });
+          bathFrag.appendChild(d);
+        });
+        if (slice.length < bathPoses.length) {
+          const moreB = document.createElement('button');
+          const rem = bathPoses.length - slice.length;
+          moreB.textContent = `▼ Ещё ${Math.min(PAGE_B, rem)} ванная (осталось ${rem})`;
+          moreB.style.cssText = 'width:100%;padding:10px;margin-top:6px;border-radius:8px;border:2px solid #1d4ed8;background:#1e3a5f;color:#93c5fd;cursor:pointer;font-size:13px;font-weight:600;';
+          moreB.addEventListener('click', () => { window._mrBathOffset = (window._mrBathOffset||0) + PAGE_B; renderMrPoseTab(); });
+          bathFrag.appendChild(moreB);
+        }
+        el.appendChild(bathFrag);
+      }
+    }
+  }
+
   document.getElementById('pzCnt').textContent = (shown < total ? shown + ' / ' : '') + (activeGroup ? total + ' / ' : '') + SPECIAL_POSES.length + ' вар.';
 }
 
