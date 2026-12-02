@@ -138277,20 +138277,23 @@ function renderMrPoseTab() {
   });
   el.appendChild(hypRow);
 
-  // If hypothesis type is active, show poses with infinite scroll
+  // If hypothesis type is active, show poses 100 at a time
   if (_poseHypType) {
     const hypPoses = HYPOTHESIS_POSES[_poseHypType] || [];
     const hypQ = ((_mrSearch && _mrSearch.pose) || '').toLowerCase();
     const filtered = hypPoses.map((text, i) => ({text, i})).filter(({text}) =>
       !hypQ || hypQ.split(/\s+/).filter(Boolean).every(tok => text.toLowerCase().includes(tok))
     );
-    const CHUNK = 60;
-    let offset = 0;
+    if (!renderMrPoseTab._hypPage) renderMrPoseTab._hypPage = {};
+    const pg = renderMrPoseTab._hypPage[_poseHypType] || 0;
+    const PAGE = 100;
+    const slice = filtered.slice(0, (pg + 1) * PAGE);
     const infoDiv = document.createElement('div');
     infoDiv.style.cssText = 'font-size:12px;color:#888;margin-bottom:6px;';
-    infoDiv.textContent = `Поз: ${filtered.length}`;
+    infoDiv.textContent = `Показано ${slice.length} из ${filtered.length}`;
     el.appendChild(infoDiv);
-    function makeCard({text, i}) {
+    const frag = document.createDocumentFragment();
+    slice.forEach(({text, i}) => {
       const d = document.createElement('div');
       const hypKey = _poseHypType + '_' + i;
       d.className = 'card' + (_mr.pose === hypKey ? ' sel' : '');
@@ -138300,25 +138303,20 @@ function renderMrPoseTab() {
         navigator.clipboard.writeText(text).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); });
       });
       d.addEventListener('click', () => { _mr.pose = (_mr.pose === hypKey) ? null : hypKey; renderMrPoseTab(); updatePrompt(); });
-      return d;
+      frag.appendChild(d);
+    });
+    el.appendChild(frag);
+    if (slice.length < filtered.length) {
+      const btn = document.createElement('button');
+      btn.className = 'filter-chip';
+      btn.style.cssText = 'width:100%;margin-top:8px;padding:10px;font-size:13px;';
+      btn.textContent = `▼ Ещё ${Math.min(PAGE, filtered.length - slice.length)} поз (всего ${filtered.length - slice.length} осталось)`;
+      btn.onclick = () => { renderMrPoseTab._hypPage[_poseHypType] = pg + 1; renderMrPoseTab(); };
+      el.appendChild(btn);
     }
-    function appendChunk() {
-      const frag = document.createDocumentFragment();
-      const end = Math.min(offset + CHUNK, filtered.length);
-      for (let j = offset; j < end; j++) frag.appendChild(makeCard(filtered[j]));
-      offset = end;
-      sentinel.before(frag);
-      if (offset >= filtered.length) { sentinel.remove(); obs.disconnect(); }
-    }
-    const sentinel = document.createElement('div');
-    sentinel.style.height = '1px';
-    el.appendChild(sentinel);
-    const scrollParent = el.closest('.tab-content') || el.parentElement;
-    const obs = new IntersectionObserver(entries => { if (entries[0].isIntersecting) appendChunk(); }, { root: scrollParent, threshold: 0 });
-    obs.observe(sentinel);
-    appendChunk();
     return;
   }
+  if (renderMrPoseTab._hypPage) renderMrPoseTab._hypPage = {};
 
   // ── Filter chips row ─────────────────────────────────────────────────────
   const filterRow = document.createElement('div');
