@@ -111429,8 +111429,29 @@ function _mrGetBaseText() {
   }
   const _mrSub = s => s.replace(/__A__/g, A).replace(/__B__/g, B);
   if (_mr.baseType === 'kopiya') return _mrSub(BASE_MR_KOPIYA);
-  if (_mr.baseType === 'zhivaya') return _mrSub(BASE_MR_ZHIVAYA);
-  if (_mr.baseType === 'zhivaya_telo') return _mrSub(BASE_MR_ZHIVAYA_TELO);
+  if (_mr.baseType === 'zhivaya') {
+    let tmpl = BASE_MR_ZHIVAYA;
+    // When a pose is explicitly selected, remove conflicting "same pose/expression" instructions
+    const hasPose = _mr.pose !== null && _mr.pose !== undefined &&
+      (_mr.pose === 'p1' || _mr.pose === 'p2' || _mr.pose === 'p3' || _mr.pose === 'p4') === false;
+    if (hasPose) {
+      tmpl = tmpl
+        .replace('same face, same features, same hair, same expression, same clothing, same accessories',
+          'same face, same features, same hair. ⚠️ POSE AND BODY POSITION: execute EXACTLY as described in the POSE OVERRIDE block in SPECIFIC CHANGES above — do NOT copy pose, expression or body language from any reference photo')
+        .replace('— No pose directing — the woman looks natural, mid-moment, candid\n', '');
+    }
+    return _mrSub(tmpl);
+  }
+  if (_mr.baseType === 'zhivaya_telo') {
+    let tmpl = BASE_MR_ZHIVAYA_TELO;
+    const hasPose = _mr.pose !== null && _mr.pose !== undefined &&
+      (_mr.pose === 'p1' || _mr.pose === 'p2' || _mr.pose === 'p3' || _mr.pose === 'p4') === false;
+    if (hasPose) {
+      tmpl = tmpl.replace('same face, same features, same hair, same expression, same clothing',
+        'same face, same features, same hair. ⚠️ POSE AND BODY POSITION: execute EXACTLY as described in the POSE OVERRIDE block in SPECIFIC CHANGES above — do NOT copy pose or expression from any reference photo');
+    }
+    return _mrSub(tmpl);
+  }
   if (_mr.baseType === 'proportions') return _mrSub(BASE_MR_PROPORTIONS);
   if (_mr.baseType === 'litso') return BASE_MR_LITSO;
   if (_mr.baseType === 'zoom') return _mrSub(BASE_MR_ZOOM);
