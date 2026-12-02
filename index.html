@@ -111735,7 +111735,13 @@ function renderMrPoseTab() {
           e.stopPropagation();
           navigator.clipboard.writeText(text).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); });
         });
-        d.addEventListener('click', () => { _mr.pose = (_mr.pose === hypKey) ? null : hypKey; if(el._cancelHyp) el._cancelHyp(); renderMrPoseTab(); updatePrompt(); });
+        d.addEventListener('click', () => {
+          const wasSelected = _mr.pose === hypKey;
+          _mr.pose = wasSelected ? null : hypKey;
+          el.querySelectorAll('.card.sel').forEach(c => c.classList.remove('sel'));
+          if (!wasSelected) d.classList.add('sel');
+          updatePrompt();
+        });
         frag.appendChild(d);
       }
       el.appendChild(frag);
