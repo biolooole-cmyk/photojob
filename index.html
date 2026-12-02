@@ -138277,48 +138277,40 @@ function renderMrPoseTab() {
   });
   el.appendChild(hypRow);
 
-  // If hypothesis type is active, show those poses (paginated)
+  // If hypothesis type is active, show all poses in async chunks
   if (_poseHypType) {
     const hypPoses = HYPOTHESIS_POSES[_poseHypType] || [];
     const hypQ = ((_mrSearch && _mrSearch.pose) || '').toLowerCase();
     const filtered = hypPoses.map((text, i) => ({text, i})).filter(({text}) =>
       !hypQ || hypQ.split(/\s+/).filter(Boolean).every(tok => text.toLowerCase().includes(tok))
     );
-    if (!renderMrPoseTab._hypOffset) renderMrPoseTab._hypOffset = {};
-    if (renderMrPoseTab._hypOffset[_poseHypType] === undefined) renderMrPoseTab._hypOffset[_poseHypType] = 0;
-    const PAGE = 50;
-    const offset = renderMrPoseTab._hypOffset[_poseHypType];
-    const page = filtered.slice(0, offset + PAGE);
-    const hypFrag = document.createDocumentFragment();
     const infoDiv = document.createElement('div');
     infoDiv.style.cssText = 'font-size:12px;color:#888;margin-bottom:6px;';
-    infoDiv.textContent = `Показано ${Math.min(page.length, filtered.length)} из ${filtered.length}`;
-    hypFrag.appendChild(infoDiv);
-    page.forEach(({text, i}) => {
-      const d = document.createElement('div');
-      const hypKey = _poseHypType + '_' + i;
-      d.className = 'card' + (_mr.pose === hypKey ? ' sel' : '');
-      d.innerHTML = `<div class="card-num"><button class="pose-copy-btn" title="Скопировать">📋</button></div>${text}`;
-      d.querySelector('.pose-copy-btn').addEventListener('click', e => {
-        e.stopPropagation();
-        navigator.clipboard.writeText(text).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); });
-      });
-      d.addEventListener('click', () => { _mr.pose = (_mr.pose === hypKey) ? null : hypKey; renderMrPoseTab(); updatePrompt(); });
-      hypFrag.appendChild(d);
-    });
-    if (page.length < filtered.length) {
-      const moreBtn = document.createElement('button');
-      moreBtn.className = 'filter-chip';
-      moreBtn.style.cssText = 'width:100%;margin-top:8px;padding:10px;';
-      moreBtn.textContent = `Ещё 50 (осталось ${filtered.length - page.length})`;
-      moreBtn.onclick = () => { renderMrPoseTab._hypOffset[_poseHypType] = offset + PAGE; renderMrPoseTab(); };
-      hypFrag.appendChild(moreBtn);
+    infoDiv.textContent = `Поз: ${filtered.length}`;
+    el.appendChild(infoDiv);
+    const CHUNK = 80;
+    function renderChunk(start) {
+      const frag = document.createDocumentFragment();
+      const end = Math.min(start + CHUNK, filtered.length);
+      for (let j = start; j < end; j++) {
+        const {text, i} = filtered[j];
+        const d = document.createElement('div');
+        const hypKey = _poseHypType + '_' + i;
+        d.className = 'card' + (_mr.pose === hypKey ? ' sel' : '');
+        d.innerHTML = `<div class="card-num"><button class="pose-copy-btn" title="Скопировать">📋</button></div>${text}`;
+        d.querySelector('.pose-copy-btn').addEventListener('click', e => {
+          e.stopPropagation();
+          navigator.clipboard.writeText(text).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); });
+        });
+        d.addEventListener('click', () => { _mr.pose = (_mr.pose === hypKey) ? null : hypKey; renderMrPoseTab(); updatePrompt(); });
+        frag.appendChild(d);
+      }
+      el.appendChild(frag);
+      if (end < filtered.length) setTimeout(() => renderChunk(end), 0);
     }
-    el.appendChild(hypFrag);
+    renderChunk(0);
     return;
   }
-  if (!renderMrPoseTab._hypOffset) renderMrPoseTab._hypOffset = {};
-  renderMrPoseTab._hypOffset = {};
 
   // ── Filter chips row ─────────────────────────────────────────────────────
   const filterRow = document.createElement('div');
