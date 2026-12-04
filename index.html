@@ -112038,7 +112038,7 @@ function _updateMrPrompt() {
   if (isDetailed) {
     // When a custom pose is selected, prepend a prominent mandatory pose block BEFORE everything else
     if (poseText && hasPoseSelected) {
-      prompt += `MANDATORY POSE: EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose, body position, arm position, leg position, head angle, or expression visible in ANY reference photo. The reference photos are used ONLY for face identity and scene/background. The body pose is 100% custom:\n\n${poseText}\n\n`;
+      prompt += `MANDATORY POSE EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose, body position, arm position, leg position, head angle, or expression visible in ANY reference photo. The reference photos are used ONLY for face identity and scene/background. The body pose is 100% custom:\n\n${poseText}\n\n`;
     }
     // Detailed mode: user selections as SPECIFIC CHANGES prefix, then full self-contained template
     const customLines = [];
