@@ -111202,6 +111202,7 @@ const _mr = {
   loc: 'p1', makeup: null, outfit: 'p3', hair: null, pose: null, hands: null,
   baseType: 'proportions', basePhoto: 'p1', faceSource: 'p2', poseSource: 'p1',
   decollete: false, noDecollete: false, bigBust: false, curvy: false,
+  sheerFabric: false, foamNude: false,
 };
 
 const _mrSearch = { makeup: '', hair: '', pose: '', hands: '' };
@@ -111662,6 +111663,18 @@ function renderMrOutfitTab() {
   noDecCardM.innerHTML = '<div class="card-num" style="color:#8e8">🚫 Без декольте</div>Закрытый ворот — без вырезов и декольте';
   noDecCardM.addEventListener('click', () => { _mr.noDecollete = !_mr.noDecollete; if (_mr.noDecollete) { _mr.decollete = false; _mr.bigBust = false; } renderMrOutfitTab(); updatePrompt(); });
   frag.appendChild(noDecCardM);
+  const sheerCardM = document.createElement('div');
+  sheerCardM.className = 'card decollete-card' + (_mr.sheerFabric ? ' sel' : '');
+  sheerCardM.style.cssText = 'border-color:#e0a0c0';
+  sheerCardM.innerHTML = '<div class="card-num" style="color:#e0a0c0">✨ Magnifice — прозрачная ткань</div>Одежда из прозрачной/полупрозрачной ткани — тело красиво просвечивает сквозь материал';
+  sheerCardM.addEventListener('click', () => { _mr.sheerFabric = !_mr.sheerFabric; renderMrOutfitTab(); updatePrompt(); });
+  frag.appendChild(sheerCardM);
+  const foamCardM = document.createElement('div');
+  foamCardM.className = 'card decollete-card' + (_mr.foamNude ? ' sel' : '');
+  foamCardM.style.cssText = 'border-color:#80c8e8';
+  foamCardM.innerHTML = '<div class="card-num" style="color:#80c8e8">🛁 Обнажена в пене</div>Верх полностью обнажён, нижняя половина скрыта пышной пеной — создаётся впечатление полной наготы';
+  foamCardM.addEventListener('click', () => { _mr.foamNude = !_mr.foamNude; renderMrOutfitTab(); updatePrompt(); });
+  frag.appendChild(foamCardM);
   // Photo source cards
   ['p1','p2','p3'].forEach(src => {
     const d = document.createElement('div');
@@ -112008,7 +112021,11 @@ function _updateMrPrompt() {
     ? 'She has a very large, full, natural bust with a deep, generous décolleté — maximum cleavage that is alluring but believable.' : '';
   const curvyAdd = _mr.curvy
     ? 'The outfit is perfectly tailored to accentuate her hourglass figure — it hugs her full, round bust, cinches at her narrow waist, and sculpts her voluptuous hips and buttocks. The fabric emphasizes her full bust, narrow waist, and round full buttocks as the undeniable focal point.' : '';
-  const outfitExtras = [decolleteAdd, bigBustAdd, curvyAdd].filter(Boolean).join(' ');
+  const sheerFabricAdd = _mr.sheerFabric
+    ? 'The garment is made of sheer, translucent or semi-transparent fabric — the body is beautifully visible through the material, the fabric drapes naturally and catches the light elegantly, creating a sophisticated and alluring effect.' : '';
+  const foamNudeAdd = _mr.foamNude
+    ? 'The woman is completely nude. Her upper body — breasts, torso, shoulders — is fully exposed and bare. Her lower body is submerged in and concealed by thick, opaque, luxurious bath foam. The foam covers everything below the waist entirely. The overall impression is of complete nudity, as the foam seamlessly replaces clothing for the lower half.' : '';
+  const outfitExtras = [decolleteAdd, bigBustAdd, curvyAdd, sheerFabricAdd, foamNudeAdd].filter(Boolean).join(' ');
   const outfitText = outfitBase ? outfitBase + (outfitExtras ? ' ' + outfitExtras : '') : outfitExtras || null;
 
   const accTexts   = [...accItems].sort().filter(i => ACC[i]).map(i => ACC[i].t);
