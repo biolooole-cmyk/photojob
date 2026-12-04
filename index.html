@@ -112167,7 +112167,7 @@ const _mag = {
   baseType: 'standard', faceSource: null, bodySource: null, vaginaSource: null, handsSource: null, legsSource: null, poseSource: null, locSource: null, outfitSource: null,
   amateurCam: false,
   decollete: false, noDecollete: false, bigBust: false, curvy: false,
-  nudeAll: false, nudeTop: false, nudeBottom: false, nudeSeeThrough: false,
+  nudeAll: false, nudeTop: false, nudeBottom: false, nudeSeeThrough: false, sheerMagnific: false, foamNude: false,
 };
 
 const MAG_PHOTO_NUM = { p1: '@img1', p2: '@img2', p3: '@img3', p4: '@img4', p5: '@img5', p6: '@img6' };
@@ -112472,7 +112472,11 @@ function _updateMagPrompt() {
     : _mag.nudeSeeThrough
     ? `She is wearing semi-transparent, sheer fabric clothing. Through the translucent material: both breasts clearly visible — natural shape, beautiful perfectly shaped nipples visible through the fabric. Vulva and intimate area visible through sheer lower fabric — ${VAGINA_DETAIL} The see-through effect is beautiful and elegant — fabric clings naturally, light passes through authentically revealing the body underneath. Maximum photorealistic detail of what shows through the fabric.`
     : '';
-  const outfitExtras = [decolleteAdd, bigBustAdd, curvyAdd, nudeAdd].filter(Boolean).join(' ');
+  const sheerMagnificAdd = _mag.sheerMagnific
+    ? 'The garment is made of sheer, translucent or semi-transparent fabric — the body is beautifully visible through the material, the fabric drapes naturally and catches the light elegantly, creating a sophisticated and alluring effect.' : '';
+  const foamNudeAdd = _mag.foamNude
+    ? 'The woman is completely nude. Her upper body — breasts, torso, shoulders — is fully exposed and bare. Her lower body is submerged in and concealed by thick, opaque, luxurious bath foam. The foam covers everything below the waist entirely. The overall impression is of complete nudity, as the foam seamlessly replaces clothing for the lower half.' : '';
+  const outfitExtras = [decolleteAdd, bigBustAdd, curvyAdd, nudeAdd, sheerMagnificAdd, foamNudeAdd].filter(Boolean).join(' ');
   const outfitText = outfitBase ? outfitBase + (outfitExtras ? ' ' + outfitExtras : '') : outfitExtras || null;
 
   const accTexts  = [...accItems].sort().filter(i => ACC[i]).map(i => ACC[i].t);
@@ -115534,6 +115538,20 @@ function renderMagOutfitTab() {
     renderMagOutfitTab(); updatePrompt();
   });
   frag.appendChild(nudeSeeCard);
+
+  const sheerMagnificCard = document.createElement('div');
+  sheerMagnificCard.className = 'card decollete-card' + (_mag.sheerMagnific ? ' sel' : '');
+  sheerMagnificCard.style.cssText = 'border-color:#e0a0c0';
+  sheerMagnificCard.innerHTML = '<div class="card-num" style="color:#e0a0c0">✨ Magnifice — прозрачная ткань</div>Одежда из прозрачной/полупрозрачной ткани — тело красиво просвечивает сквозь материал';
+  sheerMagnificCard.addEventListener('click', () => { _mag.sheerMagnific = !_mag.sheerMagnific; renderMagOutfitTab(); updatePrompt(); });
+  frag.appendChild(sheerMagnificCard);
+
+  const foamNudeCard = document.createElement('div');
+  foamNudeCard.className = 'card decollete-card' + (_mag.foamNude ? ' sel' : '');
+  foamNudeCard.style.cssText = 'border-color:#80c8e8';
+  foamNudeCard.innerHTML = '<div class="card-num" style="color:#80c8e8">🛁 Обнажена в пене</div>Верх полностью обнажён, нижняя половина скрыта пышной пеной — создаётся впечатление полной наготы';
+  foamNudeCard.addEventListener('click', () => { _mag.foamNude = !_mag.foamNude; renderMagOutfitTab(); updatePrompt(); });
+  frag.appendChild(foamNudeCard);
 
   const noDecCard = document.createElement('div');
   noDecCard.className = 'card' + (_mag.noDecollete ? ' sel' : '');
