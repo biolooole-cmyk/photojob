@@ -111984,7 +111984,7 @@ function _updateMrPrompt() {
   const _posePhotoNum = {p1:'first',p2:'second',p3:'third',p4:'fourth'};
   const _hasCustomPose = _mr.pose !== null && (typeof _mr.pose === 'number' || (typeof _mr.pose === 'string' && _mr.pose.includes('_')));
   const poseSourceText = _mr.poseSource
-    ? `**CAMERA ANGLE SOURCE:** Take the camera angle, shooting perspective, and framing direction exactly from the **${_posePhotoNum[_mr.poseSource] || 'first'} reference photo**. Reproduce the exact shooting angle, camera height, and perspective with one hundred percent fidelity.`
+    ? `**CAMERA ANGLE SOURCE:** Take the camera angle, shooting perspective, and framing direction exactly from the **${_posePhotoNum[_mr.poseSource] || 'first'} reference photo**. This means the SHOOTING ANGLE and CAMERA HEIGHT ONLY — do NOT copy the subject's body pose, arm positions, leg positions, head tilt, or expression from that photo.${_hasCustomPose ? ' The body pose is defined ENTIRELY by the POSE OVERRIDE block — ignore all body language in the reference photos.' : ''}`
     : _hasCustomPose
     ? `**POSE — FOLLOW EXACTLY AS SPECIFIED BELOW:** The specific pose is described in the POSE section below — execute it with full precision. Do NOT copy or take the pose, body position, hand placement, head angle, or camera angle from any reference photo. The reference photos are used ONLY for face identity, skin, and hair. Ignore any body language or posture you see in the references.`
     : `**POSE & ANGLE — NEW, NOT FROM REFERENCES:** The pose, body position, head angle, hand placement, and camera angle must be completely independent — do NOT copy or replicate them from either reference photo. Generate a natural new pose: the woman faces the camera directly, relaxed upright posture, hands in a natural neutral position. Zero influence from reference body language or shooting angle.`;
@@ -112036,12 +112036,16 @@ function _updateMrPrompt() {
   if (comments) prompt += `Комментарии пользователя:\n\n${comments}\n\n`;
 
   if (isDetailed) {
+    // When a custom pose is selected, prepend a prominent mandatory pose block BEFORE everything else
+    if (poseText && hasPoseSelected) {
+      prompt += `⚠️ MANDATORY POSE — EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose, body position, arm position, leg position, head angle, or expression visible in ANY reference photo. The reference photos are used ONLY for face identity and scene/background. The body pose is 100% custom:\n\n${poseText}\n\n`;
+    }
     // Detailed mode: user selections as SPECIFIC CHANGES prefix, then full self-contained template
     const customLines = [];
     if (makeupText) customLines.push(`— MAKEUP OVERRIDE (replace reference makeup): ${makeupText}`);
     if (hairText)   customLines.push(`— HAIR OVERRIDE (replace reference hair): ${hairText}`);
     if (outfitText) customLines.push(`— Outfit: ${outfitText}`);
-    if (poseText)   customLines.push(`— POSE OVERRIDE (execute exactly, ignore reference body language): ${poseText}`);
+    if (poseText)   customLines.push(`— POSE OVERRIDE (same as MANDATORY POSE block above — execute exactly): ${poseText}`);
     if (handsText)  customLines.push(`— HANDS OVERRIDE (follow exactly, ignore reference hand positions): ${handsText}`);
     if (locText)    customLines.push(`— Location/background: ${locText}`);
     if (accTexts.length > 0 || cAcc) customLines.push(`— Accessories: ${[...accTexts, ...(cAcc ? [cAcc] : [])].join(', ')}`);
