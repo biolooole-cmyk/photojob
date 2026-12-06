@@ -756,6 +756,15 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
     <button class="mr-base-btn" id="malePoseSrc_p2" onclick="setMalePoseSource('p2')">📸 Второе фото</button>
     <button class="mr-base-btn" id="malePoseSrc_p3" onclick="setMalePoseSource('p3')">🖼 Третье фото</button>
   </div>
+  <div class="mr-base-row">
+    <span class="mr-base-label">Кадрирование:</span>
+    <button class="mr-base-btn" id="maleCrop_upper" onclick="setMaleCrop('upper')">🔲 Верхняя часть тела</button>
+    <button class="mr-base-btn active" id="maleCrop_mid" onclick="setMaleCrop('mid-thigh')">📐 До середины бедра</button>
+    <button class="mr-base-btn" id="maleCrop_full" onclick="setMaleCrop('full')">🧍 В полный рост</button>
+    <button class="mr-base-btn" id="maleCrop_p1" onclick="setMaleCrop('p1')">📷 Как на 1-м фото</button>
+    <button class="mr-base-btn" id="maleCrop_p2" onclick="setMaleCrop('p2')">📸 Как на 2-м фото</button>
+    <button class="mr-base-btn" id="maleCrop_p3" onclick="setMaleCrop('p3')">🖼 Как на 3-м фото</button>
+  </div>
   <textarea id="male-comments" placeholder="💬 Комментарии — добавятся в начало промпта..." oninput="updatePrompt()"></textarea>
 </div>
 <div class="tab-nav" id="tabNav">
@@ -87008,9 +87017,9 @@ function setMode(mode) {
   // Switch custom-loc text between female and male versions
   const _customLocField = document.getElementById('custom-loc');
   const _femaleLoc = 'в кадре только верхняя половина тела, девушка видна вблизи, день, девушка в центре фото, она основной объект на фото, расстояние между верхушкой головы девушки и верхним краем фото должно быть не больше 10% от всего фото, девушка в одежде и с причёской должна занимать не менее 50% от всей площади изображения';
-  const _maleLoc = 'в кадре только верхняя половина тела, мужчина виден вблизи, день, мужчина в центре фото, он основной объект на фото, расстояние между верхушкой головы мужчины и верхним краем фото должно быть не больше 10% от всего фото, мужчина в одежде должен занимать не менее 50% от всей площади изображения';
+  const _maleLoc = 'мужчина виден вблизи, день, мужчина в центре фото, он основной объект на фото';
   if (_customLocField) {
-    if (mode === 'male' && (_customLocField.value.trim() === '' || _customLocField.value.includes('девушка'))) {
+    if (mode === 'male' && (_customLocField.value.trim() === '' || _customLocField.value.includes('девушка') || _customLocField.value.includes('верхняя половина тела'))) {
       _customLocField.value = _maleLoc;
     } else if (mode !== 'male' && (_customLocField.value.trim() === '' || _customLocField.value.includes('мужчина') && !_customLocField.value.includes('девушка'))) {
       _customLocField.value = _femaleLoc;
@@ -112603,6 +112612,7 @@ let _male = {
   hair:    null,   // p1/p2/p3
   pose:    null,   // p1/p2/p3
   body:    null,   // p1/p2/p3
+  crop:    'mid-thigh', // upper / mid-thigh / full / p1 / p2 / p3
 };
 
 function _cleanMalePoseText(t) {
@@ -112659,6 +112669,16 @@ function setMalePoseSource(src) {
   ['none','p1','p2','p3'].forEach(k => {
     const el = document.getElementById('malePoseSrc_' + k);
     if (el) el.classList.toggle('active', (src === null && k === 'none') || src === k);
+  });
+  updatePrompt();
+}
+
+function setMaleCrop(val) {
+  _male.crop = val;
+  const idMap = { 'upper':'upper', 'mid-thigh':'mid', 'full':'full', 'p1':'p1', 'p2':'p2', 'p3':'p3' };
+  ['upper','mid-thigh','full','p1','p2','p3'].forEach(k => {
+    const el = document.getElementById('maleCrop_' + idMap[k]);
+    if (el) el.classList.toggle('active', val === k);
   });
   updatePrompt();
 }
@@ -112950,7 +112970,14 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
     .replace(/с причёской\b/gi, '').replace(/и с причёской\b/gi, '')
     .replace(/\bthe woman\b/gi, 'the man').replace(/\bher face\b/gi, 'his face').replace(/\bshe\b/g, 'he').replace(/\bher\b/g, 'his')
     .replace(/\bfemale\b/gi, 'male').replace(/\bgirl\b/gi, 'man').replace(/feminine/gi, 'masculine');
-  const cLoc    = _maleGenderFix((document.getElementById('custom-loc')?.value    || '').trim());
+  const _cLocRaw = _maleGenderFix((document.getElementById('custom-loc')?.value || '').trim());
+  // Strip framing phrases from custom-loc to avoid conflicts with the FRAMING block
+  const cLoc = _cLocRaw
+    .replace(/в кадре только верхняя половина тела[,.]?\s*/gi, '')
+    .replace(/расстояние между верхушкой головы[^.]*\.?\s*/gi, '')
+    .replace(/мужчина в одежде[^.]*\.?\s*/gi, '')
+    .replace(/девушка в одежде[^.]*\.?\s*/gi, '')
+    .replace(/\s{2,}/g, ' ').trim();
   const cOutfit = (document.getElementById('custom-male-outfit')?.value || '').trim();
   const cHair   = (document.getElementById('custom-male-hair')?.value   || '').trim();
   const cPose   = _maleGenderFix((document.getElementById('custom-male-pose')?.value   || '').trim());
@@ -112958,6 +112985,17 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
 
   // — SKIN / NO-MAKEUP — always active
   prompt += `\n\nSKIN & GROOMING: ${MALE_NO_MAKEUP_TEXT}`;
+
+  // — FRAMING —
+  const _cropTexts = {
+    'upper':     'FRAMING: Upper body only — visible from head to waist/chest. Do NOT show legs or hips.',
+    'mid-thigh': 'FRAMING: Crop at mid-thigh. The man is visible from head to mid-thigh.',
+    'full':      'FRAMING: Full body shot — the man is visible from head to toe.',
+    'p1': `FRAMING: Use the exact same framing and crop as shown in the first reference photo.`,
+    'p2': `FRAMING: Use the exact same framing and crop as shown in the second reference photo.`,
+    'p3': `FRAMING: Use the exact same framing and crop as shown in the third reference photo.`,
+  };
+  prompt += `\n\n${_cropTexts[_male.crop || 'mid-thigh']}`;
 
   // — LOCATION —
   if (_male.loc || cLoc) {
