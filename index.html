@@ -115116,6 +115116,10 @@ function renderMaleLocTab() {
   const el = document.getElementById('locList');
   if (!el) return;
   _maleSrcCards(el, 'loc', {});
+  const maleLocField = document.getElementById('custom-male-loc');
+  if (maleLocField && !maleLocField.value.trim()) {
+    maleLocField.value = 'в кадре только верхняя половина тела, мужчина виден вблизи, день, мужчина в центре фото, он основной объект на фото, расстояние между верхушкой головы мужчины и верхним краем фото должно быть не больше 10% от всего фото, мужчина в одежде должен занимать не менее 60% от всей площади изображения';
+  }
   if (document.getElementById('locCnt')) document.getElementById('locCnt').textContent = '3 вар.';
 }
 
