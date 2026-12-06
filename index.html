@@ -115347,8 +115347,11 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
     .replace(/женщина\b/gi, 'мужчина').replace(/женщины\b/gi, 'мужчины').replace(/женщине\b/gi, 'мужчине').replace(/женщину\b/gi, 'мужчину')
     .replace(/\bона\b/gi, 'он').replace(/\bей\b/gi, 'ему').replace(/\bеё\b/gi, 'его').replace(/\bеe\b/gi, 'его')
     .replace(/повернута\b/gi, 'повернут').replace(/обнажена\b/gi, 'обнажён').replace(/одета\b/gi, 'одет')
+    .replace(/\bвидна\b/gi, 'виден').replace(/\bдолжна\b/gi, 'должен').replace(/\bзанимает\b/gi, 'занимает')
     .replace(/улыбается,\s*девушка/gi, 'улыбается, мужчина')
-    .replace(/\bthe woman\b/gi, 'the man').replace(/\bher face\b/gi, 'his face').replace(/\bshe\b/g, 'he').replace(/\bher\b/g, 'his');
+    .replace(/с причёской\b/gi, '').replace(/и с причёской\b/gi, '')
+    .replace(/\bthe woman\b/gi, 'the man').replace(/\bher face\b/gi, 'his face').replace(/\bshe\b/g, 'he').replace(/\bher\b/g, 'his')
+    .replace(/\bfemale\b/gi, 'male').replace(/\bgirl\b/gi, 'man').replace(/feminine/gi, 'masculine');
   const cLoc    = _maleGenderFix((document.getElementById('custom-loc')?.value    || '').trim());
   const cOutfit = (document.getElementById('custom-male-outfit')?.value || '').trim();
   const cHair   = (document.getElementById('custom-male-hair')?.value   || '').trim();
@@ -115415,7 +115418,7 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
   }
 
   // — NEGATIVE —
-  prompt += `\n\nNEGATIVE PROMPT: painting, illustration, anime, CGI, 3D render, artificial skin, plastic skin, changed identity, different man, different person, bad anatomy, extra fingers, missing fingers, blurry, pixelated, studio photography, over-processed, text, watermark.`;
+  prompt += `\n\nNEGATIVE PROMPT: woman, female, girl, feminine face, feminine features, feminine body, female anatomy, NOT a woman, NOT female — this is a man. painting, illustration, anime, CGI, 3D render, artificial skin, plastic skin, changed identity, different man, different person, bad anatomy, extra fingers, missing fingers, blurry, pixelated, studio photography, over-processed, text, watermark.`;
 
   // Build visual blocks
   const _mblocks = [
