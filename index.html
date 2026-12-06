@@ -115378,20 +115378,25 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
   }
 
   // — POSE / CAMERA ANGLE —
+  const _hasCustomMalePose = _male.pose && _male.pose !== 'p1' && _male.pose !== 'p2' && _male.pose !== 'p3';
   if (_male.pose || poseSrc || cPose) {
     let poseText = '';
-    // _male.pose can be a photo key ('p1','p2','p3') OR a full pose description string
     if (_male.pose) {
       if (_male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3') {
         poseText = `Use the same pose and body language as shown in the ${photoRef[_male.pose]}.`;
       } else {
-        poseText = _cleanMalePoseText(_male.pose); // Full pose description from MALE_POSES
+        poseText = _cleanMalePoseText(_male.pose);
       }
     } else if (poseSrc) {
       poseText = `Use the same pose and body language as shown in the ${photoRef[poseSrc]}.`;
     }
     if (cPose) poseText += (poseText ? ' ' : '') + cPose;
-    prompt += `\n\nPOSE & CAMERA ANGLE: ${poseText}`;
+    if (_hasCustomMalePose || cPose) {
+      prompt += `\n\nMANDATORY POSE. EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose or body position visible in ANY reference photo. The reference photos are used ONLY for face identity. The body pose is 100% custom.\n\n${poseText}`;
+      prompt += `\n\nPOSE & CAMERA ANGLE: ${poseText}`;
+    } else {
+      prompt += `\n\nPOSE & CAMERA ANGLE: ${poseText}`;
+    }
   }
 
   // — FACE/HAIR block (if no separate faceSrc, still remind identity) —
