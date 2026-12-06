@@ -115099,7 +115099,46 @@ function renderMaleLocTab() {
 function renderMaleOutfitTab() {
   const el = document.getElementById('outfitList');
   if (!el) return;
-  _maleSrcCards(el, 'outfit', {});
+  el.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  // Custom card at top
+  const cOT = document.createElement('div');
+  const cOTId = 'custom-male-outfit';
+  const cOTField = document.getElementById(cOTId);
+  const cOTActive = _male.outfit === null && cOTField && cOTField.value.trim().length > 0;
+  cOT.className = 'card custom-card' + (cOTActive ? ' sel' : '');
+  cOT.innerHTML = '<div class="card-num">✏️ Свой вариант</div>Написать свой вариант одежды в поле ниже';
+  cOT.addEventListener('click', () => {
+    _male.outfit = null;
+    el.querySelectorAll('.card').forEach(c => c.classList.remove('sel'));
+    cOT.classList.add('sel');
+    const f = document.getElementById(cOTId);
+    if (f) { f.focus(); f.select(); }
+    updatePrompt();
+  });
+  frag.appendChild(cOT);
+  // Source photo cards
+  ['p1','p2','p3'].forEach(src => {
+    const d = document.createElement('div');
+    d.className = 'card mr-src-card' + (_male.outfit === src ? ' sel' : '');
+    d.innerHTML = `<div class="card-num">${MALE_PHOTO_SRC[src].label}</div>Одежда как на ${MALE_PHOTO_SRC[src].label}`;
+    d.addEventListener('click', () => {
+      _male.outfit = (_male.outfit === src) ? null : src;
+      renderMaleOutfitTab();
+      updatePrompt();
+    });
+    frag.appendChild(d);
+  });
+  el.appendChild(frag);
+  // Ensure custom field exists and auto-fill from MR if empty
+  _maleEnsureCustomField(el, 'outfit');
+  const maleField = document.getElementById('custom-male-outfit');
+  if (maleField && !maleField.value.trim()) {
+    const mrField = document.getElementById('custom-outfit');
+    if (mrField && mrField.value.trim()) {
+      maleField.value = mrField.value;
+    }
+  }
 }
 
 function renderMaleHairTab() {
