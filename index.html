@@ -115203,28 +115203,31 @@ function renderMalePoseTab() {
   });
   el.appendChild(catRow);
 
-  // — Pose list —
+  // — Pose list — progressive rAF rendering —
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
-  if (!window._malePoseOffset) window._malePoseOffset = 0;
-  const PAGE = 50;
-  const slice = filtered.slice(0, window._malePoseOffset + PAGE);
-  slice.forEach(pose => {
-    const card = document.createElement('div');
-    card.className = 'loc-item' + (_male.pose === pose.n ? ' sel' : '');
-    card.style.cssText = 'flex-direction:column;align-items:flex-start;padding:6px 8px;';
-    card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + pose.n.substring(0, 90) + '…</span>';
-    card.title = pose.n;
-    card.onclick = () => { _male.pose = (_male.pose === pose.n) ? null : pose.n; renderMalePoseTab(); updatePrompt(); };
-    el.appendChild(card);
-  });
-  if (slice.length < filtered.length) {
-    const moreBtn = document.createElement('button');
-    moreBtn.className = 'mr-base-btn';
-    moreBtn.style.cssText = 'margin-top:6px;width:100%;';
-    moreBtn.textContent = `Загрузить ещё ${Math.min(PAGE, filtered.length - slice.length)} (осталось ${filtered.length - slice.length})`;
-    moreBtn.onclick = () => { window._malePoseOffset = (window._malePoseOffset||0) + PAGE; renderMalePoseTab(); };
-    el.appendChild(moreBtn);
+  if (el._cancelMalePose) el._cancelMalePose();
+  const ctrl = { cancelled: false };
+  el._cancelMalePose = () => { ctrl.cancelled = true; };
+  const BATCH = 40;
+  let idx = 0;
+  function renderNext() {
+    if (ctrl.cancelled) return;
+    const frag = document.createDocumentFragment();
+    const end = Math.min(idx + BATCH, filtered.length);
+    for (; idx < end; idx++) {
+      const pose = filtered[idx];
+      const card = document.createElement('div');
+      card.className = 'loc-item' + (_male.pose === pose.n ? ' sel' : '');
+      card.style.cssText = 'flex-direction:column;align-items:flex-start;padding:6px 8px;';
+      card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + pose.n.substring(0, 90) + '…</span>';
+      card.title = pose.n;
+      card.onclick = () => { _male.pose = (_male.pose === pose.n) ? null : pose.n; renderMalePoseTab(); updatePrompt(); };
+      frag.appendChild(card);
+    }
+    el.appendChild(frag);
+    if (idx < filtered.length) requestAnimationFrame(renderNext);
   }
+  requestAnimationFrame(renderNext);
 
   // — Custom field —
   _maleEnsureCustomField(el, 'pose');
