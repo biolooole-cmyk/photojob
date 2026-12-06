@@ -115267,9 +115267,10 @@ function renderMalePoseTab() {
     for (; idx < end; idx++) {
       const pose = filtered[idx];
       const card = document.createElement('div');
-      card.className = 'loc-item' + (_male.pose === pose.n ? ' sel' : '');
-      card.style.cssText = 'flex-direction:column;align-items:flex-start;padding:6px 8px;';
-      card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + _cleanMalePoseText(pose.n).substring(0, 90) + '…</span>';
+      card.className = 'card' + (_male.pose === pose.n ? ' sel' : '');
+      const _cleanedPoseN = _cleanMalePoseText(pose.n);
+      card.innerHTML = '<div class="card-num">' + (pose.t || '') + '</div>' + _cleanedPoseN + '<button class="pose-copy-btn" title="Скопировать">📋</button>';
+      card.querySelector('.pose-copy-btn').addEventListener('click', e => { e.stopPropagation(); navigator.clipboard.writeText(_cleanedPoseN).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); }); });
       card.title = pose.n;
       card.onclick = () => { _male.pose = (_male.pose === pose.n) ? null : pose.n; renderMalePoseTab(); updatePrompt(); };
       frag.appendChild(card);
