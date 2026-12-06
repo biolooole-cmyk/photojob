@@ -115203,6 +115203,16 @@ function renderMalePoseTab() {
   });
   el.appendChild(catRow);
 
+  // — Custom pose field inside el —
+  const customPoseWrap = document.createElement('div');
+  customPoseWrap.className = 'custom-block';
+  customPoseWrap.style.cssText = 'margin-bottom:10px;';
+  const existingMalePose = document.getElementById('custom-male-pose');
+  const savedPoseVal = existingMalePose ? existingMalePose.value : '';
+  customPoseWrap.innerHTML = `<div class="custom-label">✏️ Свой вариант позы</div><textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
+  el.appendChild(customPoseWrap);
+  if (savedPoseVal) document.getElementById('custom-male-pose').value = savedPoseVal;
+
   // — Pose list — progressive rAF rendering —
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
   if (el._cancelMalePose) el._cancelMalePose();
@@ -115229,8 +115239,6 @@ function renderMalePoseTab() {
   }
   requestAnimationFrame(renderNext);
 
-  // — Custom field —
-  _maleEnsureCustomField(el, 'pose');
   const pzCnt = document.getElementById('pzCnt');
   if (pzCnt) pzCnt.textContent = filtered.length + ' поз';
 }
