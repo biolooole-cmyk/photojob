@@ -115341,11 +115341,18 @@ CENTERING: The man is positioned exactly in the CENTER of the frame. He is the u
 
 SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT plastic, NOT airbrushed.`;
 
-  // Read custom fields
-  const cLoc    = (document.getElementById('custom-loc')?.value    || '').trim();
+  // Read custom fields — replace female words with male equivalents
+  const _maleGenderFix = s => s
+    .replace(/девушка\b/gi, 'мужчина').replace(/девушки\b/gi, 'мужчины').replace(/девушке\b/gi, 'мужчине').replace(/девушку\b/gi, 'мужчину')
+    .replace(/женщина\b/gi, 'мужчина').replace(/женщины\b/gi, 'мужчины').replace(/женщине\b/gi, 'мужчине').replace(/женщину\b/gi, 'мужчину')
+    .replace(/\bона\b/gi, 'он').replace(/\bей\b/gi, 'ему').replace(/\bеё\b/gi, 'его').replace(/\bеe\b/gi, 'его')
+    .replace(/повернута\b/gi, 'повернут').replace(/обнажена\b/gi, 'обнажён').replace(/одета\b/gi, 'одет')
+    .replace(/улыбается,\s*девушка/gi, 'улыбается, мужчина')
+    .replace(/\bthe woman\b/gi, 'the man').replace(/\bher face\b/gi, 'his face').replace(/\bshe\b/g, 'he').replace(/\bher\b/g, 'his');
+  const cLoc    = _maleGenderFix((document.getElementById('custom-loc')?.value    || '').trim());
   const cOutfit = (document.getElementById('custom-male-outfit')?.value || '').trim();
   const cHair   = (document.getElementById('custom-male-hair')?.value   || '').trim();
-  const cPose   = (document.getElementById('custom-male-pose')?.value   || '').trim();
+  const cPose   = _maleGenderFix((document.getElementById('custom-male-pose')?.value   || '').trim());
   const cBody   = (document.getElementById('custom-male-body')?.value   || '').trim();
 
   // — SKIN / NO-MAKEUP — always active
