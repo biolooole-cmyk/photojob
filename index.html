@@ -112099,9 +112099,10 @@ function _updateMrPrompt() {
     }
     if (outfitText)                   prompt += `\n\n**OUTFIT**\n\n* ${outfitText}`;
     if (accTexts.length > 0 || cAcc) prompt += `\n\n**ACCESSORIES**\n\n* ${[...accTexts, ...(cAcc ? [cAcc] : [])].join('\n* ')}`;
+    if (poseText && hasPoseSelected) prompt += `\n\nMANDATORY POSE. EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose or body position visible in ANY reference photo.\n\n${poseText}`;
     if (poseText)  prompt += `\n\n**POSE (OVERRIDE — execute exactly as described, ignore reference body language):**\n\n* ${poseText}`;
     if (handsText) prompt += `\n\n**HANDS (OVERRIDE — follow exactly, ignore reference hand positions):**\n\n* ${handsText}`;
-    if (locText)    prompt += `\n\n**RECREATE FROM THE ORIGINAL**\n\n* ${locText}\n* Crop approximately at mid-thigh.\n* The woman is naturally centered and is the unmistakable focal point.`;
+    if (locText)    prompt += `\n\n**RECREATE FROM THE ORIGINAL**\n\n* ${locText}${_poseIsFullBody ? '' : '\n* Crop approximately at mid-thigh.'}\n* The woman is naturally centered and is the unmistakable focal point.`;
     if (camText || cCamera)          prompt += `\n\n**CAMERA**\n\n* ${[camText, cCamera].filter(Boolean).join(' ')}`;
     if (extraTexts.length > 0 || cExtras) prompt += `\n\n**ADDITIONAL**\n\n${[...extraTexts, ...(cExtras ? [cExtras] : [])].join('\n\n')}`;
     if (photoTexts.length > 0 || customPhoto.trim()) prompt += `\n\n**PHOTO STYLE**\n\n${[...photoTexts, ...(customPhoto.trim() ? [customPhoto.trim()] : [])].join('\n\n')}`;
@@ -112140,7 +112141,7 @@ function _updateMrPrompt() {
     if (accTexts.length > 0 || cAcc) blocks.push({ label: 'ACCESSORIES', text: `* ${[...accTexts, ...(cAcc ? [cAcc] : [])].join('\n* ')}` });
     if (poseText) blocks.push({ label: 'POSE', text: `* ${poseText}` });
     if (handsText) blocks.push({ label: 'HANDS', text: `* ${handsText}` });
-    if (locText) blocks.push({ label: 'RECREATE FROM THE ORIGINAL', text: `* ${locText}\n* Crop approximately at mid-thigh.\n* The woman is naturally centered and is the unmistakable focal point.` });
+    if (locText) blocks.push({ label: 'RECREATE FROM THE ORIGINAL', text: `* ${locText}${_poseIsFullBody ? '' : '\n* Crop approximately at mid-thigh.'}\n* The woman is naturally centered and is the unmistakable focal point.` });
     if (camText || cCamera) blocks.push({ label: 'CAMERA', text: [camText, cCamera].filter(Boolean).join(' ') });
     if (extraTexts.length > 0 || cExtras) blocks.push({ label: 'ADDITIONAL', text: [...extraTexts, ...(cExtras ? [cExtras] : [])].join('\n\n') });
     if (photoTexts.length > 0 || customPhoto.trim()) blocks.push({ label: 'PHOTO STYLE', text: [...photoTexts, ...(customPhoto.trim() ? [customPhoto.trim()] : [])].join('\n\n') });
