@@ -87005,6 +87005,17 @@ function setMode(mode) {
   if (mode !== 'male') {
     window._malePoseCat = null; window._malePoseOffset = 0;
   }
+  // Switch custom-loc text between female and male versions
+  const _customLocField = document.getElementById('custom-loc');
+  const _femaleLoc = 'в кадре только верхняя половина тела, девушка видна вблизи, день, девушка в центре фото, она основной объект на фото, расстояние между верхушкой головы девушки и верхним краем фото должно быть не больше 10% от всего фото, девушка в одежде и с причёской должна занимать не менее 50% от всей площади изображения';
+  const _maleLoc = 'в кадре только верхняя половина тела, мужчина виден вблизи, день, мужчина в центре фото, он основной объект на фото, расстояние между верхушкой головы мужчины и верхним краем фото должно быть не больше 10% от всего фото, мужчина в одежде должен занимать не менее 50% от всей площади изображения';
+  if (_customLocField) {
+    if (mode === 'male' && (_customLocField.value.trim() === '' || _customLocField.value.includes('девушка'))) {
+      _customLocField.value = _maleLoc;
+    } else if (mode !== 'male' && (_customLocField.value.trim() === '' || _customLocField.value.includes('мужчина') && !_customLocField.value.includes('девушка'))) {
+      _customLocField.value = _femaleLoc;
+    }
+  }
   const _tabBodyBtn = document.getElementById('tabBtnBody');
   if (_tabBodyBtn) _tabBodyBtn.style.display = mode === 'male' ? '' : 'none';
   // In male mode — show only: loc, outfit, hair, pose, body; hide all others
