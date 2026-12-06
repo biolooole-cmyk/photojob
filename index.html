@@ -112594,6 +112594,29 @@ let _male = {
   body:    null,   // p1/p2/p3
 };
 
+function _cleanMalePoseText(t) {
+  if (!t) return t;
+  return t
+    // Remove specific furniture/object mentions
+    .replace(/\s*(на краю\s+(стола|стула|дивана|кровати|подоконника|скамьи)[^,.]*)/gi, '')
+    .replace(/\s*(опира[а-яё]+\s+на\s+(высокую\s+)?поверхность[^,.]*)/gi, '')
+    .replace(/\s*(опира[а-яё]+\s+на\s+(стол|стул|диван|кресло|скамью|подоконник|спинку|поверхность)[^,.]*)/gi, '')
+    .replace(/\s*(в\s+кресле[^,.]*)/gi, '')
+    .replace(/\s*(на\s+подлокотник[^,.]*)/gi, '')
+    .replace(/\s*(на\s+спинку[^,.]*)/gi, '')
+    .replace(/\s*(на\s+поверхность\s+рядом[^,.]*)/gi, '')
+    .replace(/\s*(стол[^а-яё][^,.]*)/gi, '')
+    .replace(/\s*(подоконник[^а-яё][^,.]*)/gi, '')
+    .replace(/\s*(кресл[^,.]*)/gi, '')
+    .replace(/\s*(дива[нн][^,.]*)/gi, '')
+    .replace(/\s*(скамь[^,.]*)/gi, '')
+    // Clean up double spaces and punctuation artifacts
+    .replace(/\s{2,}/g, ' ')
+    .replace(/\.\s*\./g, '.')
+    .replace(/,\s*,/g, ',')
+    .trim();
+}
+
 const MALE_POSES = [
 {"n":"Положение: Стоит прямо, одна рука в кармане, другая вдоль тела. Торс: торс расправлен, пиджак или рубашка идеально сидит. Правая рука: правая рука небрежно в кармане пиджака или брюк. Левая рука: левая рука свободно опущена вдоль тела. Ноги: ноги чуть расставлены, устойчивая поза. Голова и взгляд: голова прямо, взгляд пронизывающий уверенный прямо в объектив. с уверенностью мужчины знающего себе цену и пронизывающим взором. Взгляд: уверенный, острый, привлекательный — модельный образ.","t":"Фотосессия 1","c":"cat1"},
 {"n":"Положение: Стоит в три четверти, плечо выдвинуто, рука на поясе. Торс: торс повёрнут, создавая динамичную линию от плеча до бедра. Правая рука: правая рука на поясе, образуя треугольник. Левая рука: левая рука свободно опущена вдоль тела. Ноги: ноги в позиции три четверти, одна нога чуть впереди. Голова и взгляд: взгляд через плечо пронизывающий прямо в объектив. с динамичной позой и острым взором через плечо. Взгляд: модельный, острый, привлекательный.","t":"Фотосессия 2","c":"cat1"},
@@ -115229,7 +115252,7 @@ function renderMalePoseTab() {
       const card = document.createElement('div');
       card.className = 'loc-item' + (_male.pose === pose.n ? ' sel' : '');
       card.style.cssText = 'flex-direction:column;align-items:flex-start;padding:6px 8px;';
-      card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + pose.n.substring(0, 90) + '…</span>';
+      card.innerHTML = '<b style="font-size:12px">' + (pose.t || '') + '</b><span style="font-size:11px;color:var(--muted);margin-top:2px">' + _cleanMalePoseText(pose.n).substring(0, 90) + '…</span>';
       card.title = pose.n;
       card.onclick = () => { _male.pose = (_male.pose === pose.n) ? null : pose.n; renderMalePoseTab(); updatePrompt(); };
       frag.appendChild(card);
@@ -115346,7 +115369,7 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
       if (_male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3') {
         poseText = `Use the same pose and body language as shown in the ${photoRef[_male.pose]}.`;
       } else {
-        poseText = _male.pose; // Full pose description from MALE_POSES
+        poseText = _cleanMalePoseText(_male.pose); // Full pose description from MALE_POSES
       }
     } else if (poseSrc) {
       poseText = `Use the same pose and body language as shown in the ${photoRef[poseSrc]}.`;
