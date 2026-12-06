@@ -115400,6 +115400,7 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
       poseText = `Use the same pose and body language as shown in the ${photoRef[poseSrc]}.`;
     }
     if (cPose) poseText += (poseText ? ' ' : '') + cPose;
+    poseText = _maleGenderFix(poseText);
     if (_hasCustomMalePose || cPose) {
       prompt += `\n\nMANDATORY POSE. EXECUTE EXACTLY AS WRITTEN BELOW. This overrides any pose or body position visible in ANY reference photo. The reference photos are used ONLY for face identity. The body pose is 100% custom.\n\n${poseText}`;
       prompt += `\n\nPOSE & CAMERA ANGLE: ${poseText}`;
