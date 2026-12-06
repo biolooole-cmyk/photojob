@@ -115086,7 +115086,7 @@ function renderMaleMakeupTab() {
   el.appendChild(card);
 }
 
-const _MALE_CUSTOM_IDS = { loc:'custom-male-loc', outfit:'custom-male-outfit', hair:'custom-male-hair', pose:'custom-male-pose', body:'custom-male-body' };
+const _MALE_CUSTOM_IDS = { outfit:'custom-male-outfit', hair:'custom-male-hair', pose:'custom-male-pose', body:'custom-male-body' };
 const _MALE_CUSTOM_PH  = {
   loc:    'Свой вариант локации — добавится к выбранному фото. Например: "солнечный день", "городская улица"',
   outfit: 'Свой вариант одежды — добавится к выбранному фото. Например: "классический костюм", "спортивный стиль"',
@@ -115127,11 +115127,6 @@ function renderMaleLocTab() {
   const el = document.getElementById('locList');
   if (!el) return;
   _maleSrcCards(el, 'loc', {});
-  const maleLocField = document.getElementById('custom-male-loc');
-  const _malLocDefault = 'в кадре только верхняя половина тела, мужчина виден вблизи, день, мужчина в центре фото, он основной объект на фото, расстояние между верхушкой головы мужчины и верхним краем фото должно быть не больше 10% от всего фото, мужчина в одежде должен занимать не менее 60% от всей площади изображения';
-  if (maleLocField && (!maleLocField.value.trim() || maleLocField.value.includes('девушка'))) {
-    maleLocField.value = _malLocDefault;
-  }
   if (document.getElementById('locCnt')) document.getElementById('locCnt').textContent = '3 вар.';
 }
 
