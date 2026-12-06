@@ -115234,7 +115234,13 @@ function renderMalePoseTab() {
   const savedPoseVal = existingMalePose ? existingMalePose.value : '';
   customPoseWrap.innerHTML = `<div class="custom-label">✏️ Свой вариант позы</div><textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
   el.appendChild(customPoseWrap);
-  if (savedPoseVal) document.getElementById('custom-male-pose').value = savedPoseVal;
+  const newMalePoseField = document.getElementById('custom-male-pose');
+  if (savedPoseVal) {
+    newMalePoseField.value = savedPoseVal;
+  } else if (newMalePoseField && !newMalePoseField.value.trim()) {
+    const mrPoseField = document.getElementById('custom-pose');
+    if (mrPoseField && mrPoseField.value.trim()) newMalePoseField.value = mrPoseField.value;
+  }
 
   // — Pose list — progressive rAF rendering —
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
