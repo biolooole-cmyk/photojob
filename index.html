@@ -113038,7 +113038,7 @@ SKIN: flawless, natural skin — real texture, visible pores, natural tone. NOT 
         poseText = _foundPose ? _cleanMalePoseText(_foundPose.n) : '';
       }
     } else if (poseSrc) {
-      poseText = `Use the same pose and body language as shown in the ${photoRef[poseSrc]}.`;
+      poseText = `Take the camera angle and shooting perspective from the ${photoRef[poseSrc]} — camera height and direction only. Do NOT copy the crop or framing from that photo — framing is defined by the FRAMING instruction above.`;
     }
     if (cPose) poseText += (poseText ? ' ' : '') + cPose;
     poseText = _maleGenderFix(poseText);
