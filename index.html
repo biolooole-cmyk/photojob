@@ -113407,7 +113407,7 @@ function _getMrText(field) {
     const parts = val.split('_');
     const idx = parseInt(parts[parts.length - 1]);
     const typeKey = parts.slice(0, -1).join('_');
-    if (HYPOTHESIS_POSES[typeKey] && !isNaN(idx)) return HYPOTHESIS_POSES[typeKey][idx] || null;
+    if (HYPOTHESIS_POSES[typeKey] && !isNaN(idx)) { const _pt = HYPOTHESIS_POSES[typeKey][idx]; return _pt ? _pt.replace(/<\/?em>/g, '') : null; }
   }
   if (val === 'p1' || val === 'p2' || val === 'p3' || val === 'p4') return MR_LABELS[field] ? (MR_LABELS[field][val] || null) : null;
   if (field === 'makeup' && val === 'no_makeup') {
@@ -113754,7 +113754,7 @@ function _getMagText(field) {
     const parts = val.split('_');
     const idx = parseInt(parts[parts.length - 1]);
     const typeKey = parts.slice(0, -1).join('_');
-    if (HYPOTHESIS_POSES[typeKey] && !isNaN(idx)) return HYPOTHESIS_POSES[typeKey][idx] || null;
+    if (HYPOTHESIS_POSES[typeKey] && !isNaN(idx)) { const _pt = HYPOTHESIS_POSES[typeKey][idx]; return _pt ? _pt.replace(/<\/?em>/g, '') : null; }
   }
   if (val && MAG_LABELS[field] && MAG_LABELS[field][val]) return MAG_LABELS[field][val];
   if (field === 'makeup' && val === 'no_makeup') {
