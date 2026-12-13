@@ -116829,6 +116829,8 @@ function renderMalePoseTab() {
   const newMalePoseField = document.getElementById('custom-male-pose');
   if (savedPoseVal) {
     newMalePoseField.value = savedPoseVal;
+  } else if (newMalePoseField && !newMalePoseField.value.trim()) {
+    newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
   }
 
   // — Pose list — progressive rAF rendering —
