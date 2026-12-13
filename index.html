@@ -110580,8 +110580,747 @@ const VIDEO_DANCE_STYLES = [
   {name:'С7. Призывный жест пальцем «иди сюда»',tags:['соблазнение','статика','игривый','прямой контакт'],desc:'Средний план или крупный. Девушка стоит неподвижно — взгляд прямо в камеру, голова слегка наклонена вправо. Правая рука медленно поднимается до уровня лица — указательный палец вытянут, остальные собраны. Рука замирает с поднятым пальцем — взгляд требовательный, уверенный. Первый призывный жест: указательный палец медленно сгибается — удерживается в согнутом положении — медленно выпрямляется. Взгляд с полуулыбкой в уголке губ. Второй жест: то же самое — медленно сгибается, пауза, медленно выпрямляется. Рука медленно опускается — взгляд удерживает камеру ещё долго. Только один палец двигается — тело полностью статично. 10 секунд.'},
   {name:'С8. Медленное облизывание губ',tags:['соблазнение','статика','крупный план'],desc:'Крупный план лица. Девушка неподвижна, взгляд прямо в камеру — глаза полуприкрыты, губы чуть разомкнуты. Кончик языка очень медленно появляется из-за зубов у левого уголка губ и проходит по нижней губе от левого уголка к правому — движение невесомое, осознанное, намеренно медленное. Достигает правого уголка — возвращается. Губы смыкаются. Взгляд становится тяжелее. Нижняя губа слегка прикусывается — удерживается — отпускается. Взгляд удерживает камеру — мимика спокойная, уверенная. Плечи расслаблены, никакого движения тела. 10 секунд.'},
   {name:'С9. Поглаживание бедра — рука скользит по ноге',tags:['соблазнение','статика','чувственный'],desc:'Девушка стоит или сидит — тело неподвижно, взгляд в камеру спокойный, слегка прищуренный. Правая ладонь мягко ложится на верхнюю часть правого бедра — пальцы расправлены, ладонь плотно прилегает. Ладонь медленно скользит вниз по бедру снаружи к колену — нажатие ладони мягкое, но ощутимое, она обрисовывает форму ноги. В нижней точке у колена ладонь замирает — взгляд в камеру становится ещё глубже, голова слегка наклонена, губы чуть разомкнуты. Ладонь разворачивается и медленно скользит обратно вверх к бедру. Вторая рука неподвижна. Тело совершенно спокойно. 10 секунд.'},
-  {name:'С10. Взгляд в камеру — медленный поворот головы',tags:['соблазнение','статика','взгляд','крупный план'],desc:'Крупный план. Девушка стоит неподвижно — изначально голова повёрнута вправо, взгляд уходит за пределы кадра. Плечи абсолютно неподвижны. Голова начинает очень медленно поворачиваться к камере — движение ровное, плавное, будто она нехотя переводит взгляд. На половине пути ресницы опускаются, веки чуть смежаются — взгляд из-под полуприкрытых век. Момент встречи взгляда с объективом — голова останавливается точно по центру. Прямой тяжёлый взгляд в камеру, губы чуть разомкнуты, выражение спокойное и глубокое. В финале — одна бровь медленно поднимается едва заметно и замирает. Только голова и мимика — тело совершенно неподвижно. 10 секунд.'}
+  {name:'С10. Взгляд в камеру — медленный поворот головы',tags:['соблазнение','статика','взгляд','крупный план'],desc:'Крупный план. Девушка стоит неподвижно — изначально голова повёрнута вправо, взгляд уходит за пределы кадра. Плечи абсолютно неподвижны. Голова начинает очень медленно поворачиваться к камере — движение ровное, плавное, будто она нехотя переводит взгляд. На половине пути ресницы опускаются, веки чуть смежаются — взгляд из-под полуприкрытых век. Момент встречи взгляда с объективом — голова останавливается точно по центру. Прямой тяжёлый взгляд в камеру, губы чуть разомкнуты, выражение спокойное и глубокое. В финале — одна бровь медленно поднимается едва заметно и замирает. Только голова и мимика — тело совершенно неподвижно. 10 секунд.'},
+  { key:'footf',      label:'👠 Ноги / Стопы', emoji:'👠' },
+  { key:'age_status', label:'👑 Age Status',   emoji:'👑' },
+  { key:'pose',       label:'💃 Поза',         emoji:'💃' },
+  { key:'escort',     label:'✨ Escort',       emoji:'✨' },
+  { key:'home',       label:'🏠 Home',         emoji:'🏠' },
+  { key:'milfa',       label:'👩 МИЛФА',              emoji:'👩' },
+  { key:'professions', label:'💼 Профессии',            emoji:'💼' },
+  { key:'agriculture', label:'🌾 Сельское хозяйство',   emoji:'🌾' },
+  { key:'religion',    label:'🙏 Религия · Святость',   emoji:'🙏' },
+  { key:'portrait',    label:'👁️ Портрет · Взгляд',     emoji:'👁️' },
+  { key:'seduction',  label:'🔥 Соблазнение',         emoji:'🔥' },
+  { key:'back_34',    label:'🍑 Ягодицы / Васк 3/4',  emoji:'🍑' },
+  { key:'playful_erotic', label:'💋 Игриво', emoji:'💋' },
+  { key:'sportwear',  label:'🏃 Спортивная вне зала',  emoji:'🏃' },
+  { key:'bathroom',   label:'🛁 Ванная',                  emoji:'🛁' },
+  { key:'erotichno',  label:'🔥 Эротично',  emoji:'🔥' },
+  { key:'striptiz',   label:'💋 Стриптиз',   emoji:'💋' },
+  { key:'selfie_soblazn', label:'📱 Селфи соблазнение', emoji:'📱' },
 ];
+function toggleVideoDanceWindow() {
+  const w = document.getElementById('videoDanceWindow');
+  const isOpen = w.classList.toggle('open');
+  if (isOpen && !w._rendered) { renderStyleCards('videoDanceList', VIDEO_DANCE_STYLES, '#1a1028'); w._rendered = true; }
+}
+
+function filterVideoDance() {
+  const q = (document.getElementById('videoDanceSearch').value || '').toLowerCase().trim();
+  const data = q ? VIDEO_DANCE_STYLES.filter(s =>
+    s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) ||
+    s.tags.some(t => t.includes(q))
+  ) : VIDEO_DANCE_STYLES;
+  renderStyleCards('videoDanceList', data, '#1a1028');
+}
+
+function toggleFashionWindow() {
+  const w = document.getElementById('fashionWindow');
+  const btn = document.getElementById('fashionToggleBtn');
+  const isOpen = w.classList.toggle('open');
+  if (btn) btn.textContent = isOpen ? '✕ Закрыть' : '👗 Стили одежды';
+  if (isOpen && !w._rendered) { renderStyleCards('fashionList', FASHION_STYLES, '#1a1a2e'); w._rendered = true; }
+}
+
+function toggleInteriorWindow() {
+  const w = document.getElementById('interiorWindow');
+  const btn = document.getElementById('interiorToggleBtn');
+  const isOpen = w.classList.toggle('open');
+  if (btn) btn.textContent = isOpen ? '✕ Закрыть' : '🏠 Стили интерьера';
+  if (isOpen && !w._rendered) { renderStyleCards('interiorList', INTERIOR_STYLES, '#1a2e1a'); w._rendered = true; }
+}
+
+function renderStyleList(type, data) {
+  const container = document.getElementById(type === 'fashion' ? 'fashionList' : 'interiorList');
+  if (!container) return;
+  const hdrClass = type === 'fashion' ? 'fashion-card-hdr' : 'interior-card-hdr';
+  container.innerHTML = data.map((s, i) => `
+    <div class="style-card">
+      <div class="style-card-hdr ${hdrClass}">
+        <span class="style-card-name">${s.name}</span>
+        <button class="style-card-copy" onclick="copyStyle('${type}', ${i})">📋 Копировать</button>
+      </div>
+      <div class="style-card-body">
+        ${s.desc}
+        <div class="style-card-tags">${s.tags.map(t=>`<span class="style-tag">${t}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterFashion() {
+  const q = (document.getElementById('fashionSearch').value || '').toLowerCase().trim();
+  const data = q ? FASHION_STYLES.filter(s =>
+    s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) ||
+    s.tags.some(t => t.includes(q))
+  ) : FASHION_STYLES;
+  renderStyleCards('fashionList', data, '#1a1a2e');
+}
+
+function filterInterior() {
+  const q = (document.getElementById('interiorSearch').value || '').toLowerCase().trim();
+  const data = q ? INTERIOR_STYLES.filter(s =>
+    s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) ||
+    s.tags.some(t => t.includes(q))
+  ) : INTERIOR_STYLES;
+  renderStyleCards('interiorList', data, '#1a2e1a');
+}
+
+function copyStyle(type, idx) {
+  const arr = type === 'fashion' ? FASHION_STYLES : INTERIOR_STYLES;
+  const s = arr[idx];
+  if (!s) return;
+  const text = `${s.name}\n${s.desc}`;
+  const showToast = () => {
+    const t = document.getElementById('styleToast');
+    if (!t) return;
+    t.textContent = `✓ Скопировано: ${s.name}`;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast();
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// MULTI-REFERENCE MODE (mr)
+// ═══════════════════════════════════════════════════════════════════════════
+
+const BASE_MR = `placeholder`; // kept for compatibility — unused
+
+const BASE_MR_STANDARD = `**REFERENCE SETUP — WHAT COMES FROM WHICH PHOTO:**\n\n📷 **FACE & HAIR** → taken from the photo specified in the **FACE SOURCE** block at the top of this prompt. Facial features (face shape, eyes, nose, lips, jawline, skin tone, eyebrows) and hair color/length reproduced with 100% fidelity — zero drift, zero reinterpretation.\n\n👗 **OUTFIT & CLOTHING** → taken exactly from the photo specified in the **OUTFIT** block below. Do not invent, change, or substitute clothing.\n\n📍 **LOCATION & BACKGROUND** → taken from the photo specified in the **RECREATE FROM THE ORIGINAL** block below. Same scene, same lighting, same atmosphere.\n\n💄 **MAKEUP & HAIR STYLE** → taken from the **APPEARANCE** block below if specified; otherwise preserved from the face source photo.\n\nThe woman must be 100% identical in face and appearance to her reference — placed naturally into the chosen scene. Do not alter her identity.\n\n**FRAMING & CENTERING:** The woman is positioned exactly in the **center of the frame** — horizontally and vertically centered. The composition emphasizes the upper half of the body — crop at approximately mid-thigh, with the face, neckline, and upper body as the clear visual focus. **PROXIMITY — MANDATORY: the camera is CLOSE to the woman** — she fills the frame from edge to edge, creating an intimate close-up feeling. The viewer feels physically near. She is the undisputed main subject; the frame is built entirely around her.\n\nShe has a **warm, genuine smile** — natural, relaxed, and inviting. She is **looking directly into the camera** — confident, warm, direct eye contact with the lens.
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_DECOLLETE = `**REFERENCE SETUP — WHAT COMES FROM WHICH PHOTO:**\n\n📷 **FACE & HAIR** → taken from the photo specified in the **FACE SOURCE** block at the top of this prompt. Facial features (face shape, eyes, nose, lips, jawline, skin tone, eyebrows) and hair color/length reproduced with 100% fidelity — zero drift, zero reinterpretation.\n\n👗 **OUTFIT & CLOTHING** → taken exactly from the photo specified in the **OUTFIT** block below. Do not invent, change, or substitute clothing.\n\n📍 **LOCATION & BACKGROUND** → taken from the photo specified in the **RECREATE FROM THE ORIGINAL** block below. Same scene, same lighting, same atmosphere.\n\n💄 **MAKEUP & HAIR STYLE** → taken from the **APPEARANCE** block below if specified; otherwise preserved from the face source photo.\n\nThe woman must be 100% identical in face and appearance to her reference — placed naturally into the chosen scene. Do not alter her identity.\n\nHer neckline is **deep and elegant**, naturally showcasing a beautiful décolleté. The composition emphasizes the upper body through the neckline and framing, remaining tasteful and realistic. **PROXIMITY — MANDATORY: camera is CLOSE to the woman** — she fills the frame intimately, close-up feeling.\n\nShe has a **warm, genuine smile** — natural, relaxed, and inviting. She is **looking directly into the camera** — confident, warm, direct eye contact with the lens.
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_ALIVE_BODY = `**REFERENCE SETUP — WHAT COMES FROM WHICH PHOTO:**\n\n📷 **FACE & HAIR** → taken from the photo specified in the **FACE SOURCE** block at the top of this prompt. Facial features (face shape, eyes, nose, lips, jawline, skin tone, eyebrows) and hair color/length reproduced with 100% fidelity — zero drift, zero reinterpretation.\n\n👗 **OUTFIT & CLOTHING** → taken exactly from the photo specified in the **OUTFIT** block below. Do not invent, change, or substitute clothing.\n\n📍 **LOCATION & BACKGROUND** → taken from the photo specified in the **RECREATE FROM THE ORIGINAL** block below. Same scene, same lighting, same atmosphere.\n\n💄 **MAKEUP & HAIR STYLE** → taken from the **APPEARANCE** block below if specified; otherwise preserved from the face source photo.\n\nThe woman must be 100% identical in face and appearance to her reference — transferred naturally into the chosen scene in a completely spontaneous, candid moment. Do not alter her identity.\n\n**FRAMING & CENTERING:** The woman is positioned exactly in the **center of the frame** — horizontally and vertically centered. The composition emphasizes the upper half of the body — crop at approximately mid-thigh, with the face, neckline, and upper body as the clear visual focus. **PROXIMITY — MANDATORY: the camera is CLOSE to the woman** — she fills the frame from edge to edge, creating an intimate close-up feeling. The viewer feels physically near. She is the undisputed main subject; the frame is built entirely around her.\n\nThe image must look like a genuine candid smartphone photo — not posed, not staged, captured naturally as if by a friend or partner.\n\nShe has a **warm, genuine smile** — natural, relaxed, and inviting. She is **looking directly into the camera** — confident, warm, direct eye contact with the lens.
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_FACE_TRANSFER = `**REFERENCE SETUP**\n\nUse the **first reference photo** as the complete base image.\n\nThe **only modifications** allowed are:\n\n* Transfer the **facial features** from the woman in the **second reference photo** onto the woman in the first photo.\n* Transfer the **hair color** from the second reference photo.\n* Blend both seamlessly so the result looks like a real photograph, not a face swap.\n\nEverything else must remain **exactly the same** as in the first reference.\n\n**DO NOT CHANGE**\n\n* Pose.\n* Body position.\n* Body proportions.\n* Hairstyle (only the **color** changes).\n* Clothing and accessories.\n* Background and location.\n* Camera angle.\n* Framing.\n* Lighting direction.\n* Time of day.\n* Expression.\n* Composition.\n* Color palette.\n* Mood.\n\nThe final image should look as if the woman from the second reference was originally photographed in the first scene.
+
+**PROXIMITY — MANDATORY: camera is CLOSE to the woman** — she fills the frame from edge to edge, intimate close-up feeling.
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_DETAILED = `Recreate this photograph as a candid amateur snapshot — shot casually by a friend or partner on a smartphone, the way real people actually take photos of each other. This must look like a genuine human photo, not AI-generated, not staged, not professionally lit.
+
+
+IDENTITY: The woman must be 100% identical to the reference — same face, same features, same hair, same expression, same clothing, same accessories. Do not change anything about her face or hair.
+
+
+REPRODUCE FROM ORIGINAL:
+— Same pose and body position as in the source photo
+— Same clothing and accessories without any changes (except body proportions underneath)
+— Same location and background, same time of day and lighting direction
+— Same color palette and overall mood
+— FRAMING: crop the frame at mid-thigh level — the woman is cut off approximately at the middle of her thighs. **PROXIMITY: the camera is CLOSE to the woman** — she fills the frame, creating an intimate close-up feeling, as if the camera is right in front of her.
+— CENTERING: the woman must be positioned exactly in the center of the frame — horizontally and vertically centered. She is the undisputed main subject; the frame is built around her, not around the background.
+— DÉCOLLETÉ EMPHASIS: the framing and composition must emphasize the woman's upper body — chest, neckline, and décolleté are the visual center of attention. The camera angle and crop are chosen so that the décolleté is prominently visible and naturally highlighted. The neckline area should fall in the most prominent zone of the frame.
+— The woman is the clear main subject and focal point — everything else (background, objects, environment) is secondary and subordinate to her presence
+
+
+BODY ENHANCEMENT — MANDATORY:
+— The woman has a very large, full, heavy natural bust — very prominent, lifted breasts, clearly visible and substantial in size, naturally shaped with realistic weight and softness. This is her natural body.
+— Very deep, very generous décolleté — the neckline reveals an impressive, tasteful cleavage. Deep V-cut or low neckline showing maximum cleavage that is alluring but believable. The outfit naturally falls to showcase this.
+— Very slim, narrow waist — dramatically narrow waist with a strong feminine hourglass contrast to the bust and hips. The waist appears naturally small and elegant, not cartoonish, but genuinely very slender.
+— The combination of very large bust + very deep décolleté + very slim waist creates a strong, natural hourglass silhouette — the body looks real, not CGI, not exaggerated beyond believability. It must look like a real woman's body photographed authentically.
+
+
+COLOR & TONING — MAXIMUM NATURAL REALISM:
+— IMPORTANT: If the source/reference photo already has any color grading, color correction, filter, or toning applied — IGNORE IT COMPLETELY. Do NOT reproduce or carry over any artificial color treatment from the source. The source color processing is considered an error to be fixed, not a style to follow.
+— Actively reverse and correct any color treatment visible in the source: remove cinematic toning, remove warm/cool color casts, remove crushed blacks or blown whites, remove Instagram-style filters, remove moody overlays, remove beauty retouching color shifts. Produce the image as if it were shot without any post-processing.
+— Absolutely natural, true-to-life color rendering — zero color grading, zero Instagram filters, zero cinematic toning
+— Skin tones are perfectly accurate — warm, natural, exactly as a real smartphone captures in the actual lighting of the scene
+— Colors of clothing, hair, background, and environment are reproduced with maximum fidelity to reality — no color shifts, no moody overlays, no artificial warmth or coolness added
+— White balance is perfectly calibrated to the scene — natural daylight is neutral, indoor warm light is warm but not orange-shifted, shadow areas retain color accuracy
+— Saturation is natural and moderate — not oversaturated, not desaturated, not HDR-pumped. Colors look exactly as the human eye would perceive them in real life
+— Maximum color depth and dynamic range — full tonal range preserved, no blown highlights, no crushed shadows
+— Color gradients in skin, hair, fabric are smooth and realistic — no banding, no posterization
+— The final image must feel like a completely unprocessed, unedited photograph straight from a real smartphone camera — as if the source photo's color was "reset to factory defaults"
+
+
+AMATEUR / CANDID QUALITIES — these are MANDATORY:
+— Shot on a real smartphone camera (not a professional camera, not a DSLR)
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly 0.5–1 stop over or under in places
+— No professional lighting setup — only natural light or existing room light
+— Composition is natural but slightly imperfect — subject not perfectly centered, edges may cut slightly awkward
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Background receives no special treatment — just what was there, slightly busy is fine
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+
+QUALITY IMPROVEMENTS OVER SOURCE:
+— Significantly higher resolution and sharpness than the original — 8K level detail
+— Zero compression artifacts, zero JPEG blocking, clean smooth gradients
+— Perfect skin tone accuracy — natural, not filtered, not smoothed artificially
+— Full dynamic range — no blown highlights, no crushed shadows
+— Crystal-clear eyes and face — the sharpest point in the frame
+— Maximum hair detail — every strand rendered clearly
+— Maximum fabric detail on clothing — texture visible at close inspection
+
+
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_KOPIYA = `Работаешь с первым фото, максимально переносишь на него черты лица и цвет волос девушки со второго, больше ничего не меняй, костюм, прическа, макияж, локацию оставляешь такими же как на первом фото
+
+Recreate this photograph as a candid amateur snapshot — shot casually by a friend or partner on a smartphone, the way real people actually take photos of each other. This must look like a genuine human photo, not AI-generated, not staged, not professionally lit.
+
+IDENTITY: The woman must be 100% identical to the reference — same face, same features, same hair, same expression, same clothing, same accessories. Do not change anything about her face or hair.
+
+REPRODUCE FROM ORIGINAL:
+— Same pose and body position as in the source photo
+— Same clothing and accessories without any changes (the outfit naturally adapts to her body proportions)
+— Same location and background, same time of day and lighting direction
+— Same color palette and overall mood — reproduce colors exactly as they appear in the source
+— FRAMING: crop the frame at mid-thigh level — the woman is cut off approximately at the middle of her thighs. **PROXIMITY: the camera is CLOSE to the woman** — she fills the frame, creating an intimate close-up feeling, as if the camera is right in front of her.
+— CENTERING: the woman must be positioned exactly in the center of the frame — horizontally and vertically centered. She is the undisputed main subject; the frame is built around her, not around the background.
+— DÉCOLLETÉ EMPHASIS: the framing and composition must emphasize the woman's upper body — chest, neckline, and décolleté are the visual center of attention. The camera angle and crop are chosen so that the décolleté is prominently visible and naturally highlighted. The neckline area should fall in the most prominent zone of the frame.
+— The woman is the clear main subject and focal point — everything else (background, objects, environment) is secondary and subordinate to her presence
+
+BODY PROPORTIONS — MANDATORY:
+— SLENDER BODY: The woman has a naturally slender, slim figure overall — lean arms, flat stomach, slim legs, light elegant build. She looks fit and naturally thin — not athletic/muscular, not skinny/bony, but gracefully slender the way a naturally slim woman looks in real life.
+— The woman has a VERY large, very full, heavy natural bust — extremely prominent, beautiful breasts, very substantially large in size, naturally shaped with realistic weight, beautiful roundness, and softness. The breasts are strikingly large and gorgeous — this is her natural body. Not augmented-looking, not artificial — real, beautiful, very large natural breasts.
+— VERY deep, extremely generous décolleté — the neckline plunges very deeply, revealing an extremely impressive and beautiful cleavage. Maximum deep V-cut or very low neckline showing abundant, beautiful cleavage that is visually striking yet believable on a real woman. The outfit naturally falls open to fully showcase this deep, beautiful décolleté. The cleavage is a visual focal point — generous, beautiful, undeniable.
+— Slim, narrow waist — noticeably slim and elegant waist creating a clear feminine hourglass shape. The waist is slim but remains proportional to the bust and hips — it looks natural and anatomically believable, not exaggerated or impossibly narrow. The overall silhouette is harmonious: slender body, very large bust, narrow waist, proportional hips — a naturally beautiful, slim feminine figure.
+— The body must look 100% real — a genuine woman's natural body photographed authentically. Not CGI, not augmented, not a mannequin. Real flesh, real anatomy, real proportions of a naturally slim and well-endowed woman.
+
+AMATEUR / CANDID QUALITIES — these are MANDATORY:
+— Shot on a real smartphone camera (not a professional camera, not a DSLR)
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly 0.5–1 stop over or under in places
+— No professional lighting setup — only natural light or existing room light
+— Composition is natural but slightly imperfect — subject not perfectly centered, edges may cut slightly awkward
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Background receives no special treatment — just what was there, slightly busy is fine
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— Color is true-to-life, not color graded, not filtered, not Instagram-processed
+— No studio perfection — genuine human warmth and authenticity
+
+QUALITY IMPROVEMENTS OVER SOURCE — apply these while keeping amateur feel:
+— Significantly higher resolution and sharpness than the original — 8K level detail
+— Zero compression artifacts, zero JPEG blocking, clean smooth gradients
+— No noise or grain (unless source had intentional grain — then preserve it naturally)
+— Perfect skin tone accuracy — natural, not filtered, not smoothed artificially
+— Full dynamic range — no blown highlights, no crushed shadows
+— Crystal-clear eyes and face — the sharpest point in the frame
+— Maximum hair detail — every strand rendered clearly
+— Maximum fabric detail on clothing — texture visible at close inspection
+
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_ZHIVAYA = `**REFERENCE SETUP**
+
+You have TWO reference photos uploaded. Use the **woman from the __A__ reference photo** as the complete identity source. Transfer her into the **__B__ reference photo** scene as a completely candid, spontaneous moment — as if captured by a friend on a smartphone. She must remain **100% identical** to the __A__ reference: same face, same features, same hair, same expression, same clothing, same accessories.
+
+Use the **location, background, lighting, and atmosphere from the __B__ reference photo**.
+
+**CANDID / AMATEUR QUALITIES — MANDATORY:**
+— Shot on a real smartphone — not a professional camera
+— Slightly imperfect focus, natural non-staged angle, subtle handheld softness
+— Exposure is real, not corrected — possibly slightly over or under
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, mid-moment, candid
+— Color is true-to-life — not color graded, not filtered
+— Genuine human warmth and authenticity — no studio perfection
+— HANDS: in a simple neutral position at her sides or lightly on hip/chest — NEVER touching or running through her hair, NEVER raised to her head or face
+
+**FRAMING:**
+— Crop at mid-thigh level, woman centered in frame. **PROXIMITY — MANDATORY: camera is CLOSE to the woman — she fills the frame intimately**
+— Woman's face and expression are the visual focal point
+
+**QUALITY:**
+— 8K resolution, crystal-clear face and eyes, maximum hair and fabric detail
+— Zero compression artifacts, natural skin texture
+
+**SKIN HYPERREALISM — MANDATORY:**
+The skin must be rendered at absolute maximum photorealistic quality. HEALTHY GLOWING SKIN: naturally luminous, soft inner glow from within — not oily, not plastic, not filtered — the natural radiance of healthy, well-rested skin. Natural skin texture: visible pores of natural size across the face, fine micro-texture varying naturally across forehead, nose, cheeks and chin, authentic slight natural unevenness in skin tone, subtle warmth and vitality in the complexion. Realistic under-eye area with natural fine texture. Natural lip texture with fine lip lines. ABSOLUTELY NO: airbrushing, skin smoothing, beauty filter effect, pore removal, plastic sheen, wax texture, artificial perfection. The skin must look touchably real — alive, warm, healthy, human.
+
+**HAIR HYPERREALISM — MANDATORY:**
+Every individual hair strand must be visible and separately rendered — no helmet hair, no merged clumps, no artificial shine. Natural hair behavior: authentic movement direction, natural flyaways and baby hairs at the hairline and temples, realistic volume distribution, real strand separations, natural light behavior through the hair. Hair color has natural dimensional variation — not flat, not uniform. Hair texture matches the type exactly — fine strands look fine, thick hair looks thick. Natural imperfections: slight flyaways, authentic frizz consistent with the hair type, real gravity behavior. This is 8K photographic hair quality.
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_ZHIVAYA_TELO = `**REFERENCE SETUP**
+
+You have TWO reference photos uploaded. Use the **woman from the __A__ reference photo** as the complete identity source — same face, same features, same hair, same expression, same clothing. Transfer her into the **__B__ reference photo** scene as a candid smartphone snapshot.
+
+Use the **location, background, lighting, and atmosphere from the __B__ reference photo**.
+
+**BODY ENHANCEMENT — MANDATORY:**
+— Very large, full, heavy natural bust — prominent, naturally shaped with realistic weight and softness
+— Very deep, generous décolleté — deep V-cut showing maximum cleavage, alluring but believable
+— Very slim, narrow waist — strong hourglass silhouette, naturally elegant
+— The body looks real — not CGI, not exaggerated. A real woman's natural body photographed authentically.
+
+**COLOR — MAXIMUM NATURAL REALISM:**
+— Ignore any color grading or filters from the source photos — reset to unprocessed natural colors
+— Absolutely natural color rendering — zero grading, zero Instagram filters, zero cinematic toning
+— White balance calibrated to the scene, saturation natural and moderate
+
+**CANDID / AMATEUR QUALITIES — MANDATORY:**
+— Real smartphone camera, natural non-staged angle, subtle handheld softness
+— No professional lighting, no pose directing — woman looks natural and candid
+— No studio perfection — genuine human warmth and authenticity
+
+**FRAMING:** Crop at mid-thigh, woman centered, face and expression as the visual focal point. **PROXIMITY — MANDATORY: camera is CLOSE to the woman** — she fills the frame, intimate and near.
+
+**QUALITY:** 8K detail, crystal-clear face and eyes, natural skin texture, maximum hair and fabric detail.
+
+**SKIN HYPERREALISM — MANDATORY:**
+HEALTHY GLOWING SKIN: naturally luminous, soft inner glow from within — not oily, not plastic, not filtered. Skin is visibly alive: subtle warmth, natural flush at cheeks and lips, real capillary life under the surface. TEXTURE: visible pores of natural size, fine skin lines and micro-texture, natural uneven skin tone, subtle authentic imperfections — small natural blemishes, natural skin variation — that make skin look genuinely human, not CGI. UNDER-EYE: realistic texture, natural shadows, real skin. LIPS: real lip texture with natural fine lines, real lip fullness — not inflated, not smoothed. NO smoothing, NO airbrushing, NO beauty filter, NO plastic or wax skin, NO pore removal, NO artificial perfection.
+
+**HAIR HYPERREALISM — MANDATORY:**
+Every individual hair strand must be visible and separately rendered — not merged into a mass, not a painted texture. NATURAL MOVEMENT: realistic flyaways, individual strands catching light naturally, slight natural frizz at hairline and crown, realistic hair weight and gravity behavior. STRAND DETAIL: each strand has its own highlight and shadow, authentic multi-dimensional color — not a flat color block. HAIRLINE: realistic soft hairline, individual fine hairs visible at temples and forehead. OVERALL: the hair looks like it was photographed at 8K — not painted, not CGI, not a wig. Natural imperfections: a strand slightly out of place, the natural unevenness of real hair. Zero helmet hair, zero plastic hair texture, zero uniform artificial shine.
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_PROPORTIONS = `**REFERENCE SETUP**
+
+You have TWO reference photos uploaded. Use the **woman from the __A__ reference photo** as the complete identity source — same face, same features, same hair, same expression, same clothing. Transfer her into the **__B__ reference photo** scene as a candid smartphone snapshot.
+
+Use the **location, background, lighting, and atmosphere from the __B__ reference photo**.
+
+**BODY PROPORTIONS — MANDATORY:**
+— SLENDER BODY: naturally slender, slim figure — lean arms, flat stomach, slim legs, graceful and elegant
+— VERY large, very full, heavy natural bust — strikingly large, beautiful breasts, naturally shaped with realistic weight and roundness. Real, not augmented-looking.
+— VERY deep, extremely generous décolleté — neckline plunges very deeply, abundant cleavage that is visually striking yet believable. The outfit falls open naturally to showcase it.
+— Slim, narrow waist — clear feminine hourglass, natural and anatomically believable
+— The body looks 100% real — real flesh, real anatomy, real proportions of a naturally slim and well-endowed woman
+
+**CANDID / AMATEUR QUALITIES — MANDATORY:**
+— Real smartphone camera, natural non-staged angle, subtle handheld softness
+— No professional lighting, no pose directing — woman looks natural and candid
+— Color is true-to-life — not color graded, not filtered
+— No studio perfection — genuine human warmth and authenticity
+
+**FRAMING:** Crop at mid-thigh, woman centered, face and expression as the visual focal point. **PROXIMITY — MANDATORY: camera is CLOSE to the woman** — she fills the frame, intimate and near.
+
+**QUALITY:** 8K detail, crystal-clear face and eyes, natural skin texture, maximum hair and fabric detail.
+
+**SKIN HYPERREALISM — MANDATORY:**
+HEALTHY GLOWING SKIN: naturally luminous, soft inner glow from within — not oily, not plastic, not filtered. Skin is visibly alive: subtle warmth, natural flush at cheeks and lips, real capillary life under the surface. TEXTURE: visible pores of natural size, fine skin lines and micro-texture, natural uneven skin tone, subtle authentic imperfections — small natural blemishes, natural skin variation — that make skin look genuinely human, not CGI. UNDER-EYE: realistic texture, natural shadows, real skin. LIPS: real lip texture with natural fine lines, real lip fullness — not inflated, not smoothed. NO smoothing, NO airbrushing, NO beauty filter, NO plastic or wax skin, NO pore removal, NO artificial perfection.
+
+**HAIR HYPERREALISM — MANDATORY:**
+Every individual hair strand must be visible and separately rendered — not merged into a mass, not a painted texture. NATURAL MOVEMENT: realistic flyaways, individual strands catching light naturally, slight natural frizz at hairline and crown, realistic hair weight and gravity behavior. STRAND DETAIL: each strand has its own highlight and shadow, authentic multi-dimensional color — not a flat color block. HAIRLINE: realistic soft hairline, individual fine hairs visible at temples and forehead. OVERALL: the hair looks like it was photographed at 8K — not painted, not CGI, not a wig. Natural imperfections: a strand slightly out of place, the natural unevenness of real hair. Zero helmet hair, zero plastic hair texture, zero uniform artificial shine.
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_LITSO = `You have TWO reference photos uploaded.
+
+PHOTO 1 — SOURCE SCENE: Take everything from this photo as the base — the location, background, lighting, environment, body, pose, clothing, accessories, hair, color palette, and overall mood. This is the scene you are recreating.
+
+PHOTO 2 — FACE DONOR: Take ONLY the facial features from this photo — the face shape, eye shape and color, nose shape, lip shape, jawline, cheekbones, skin tone, skin texture, eyebrows, and all unique facial characteristics. Do NOT take anything else from Photo 2 — not the clothing, not the hair, not the background, not the lighting.
+
+THE TASK: Generate a new image that is identical to Photo 1 in every way — same body, same pose, same clothes, same hair, same location, same lighting, same background, same composition — but the woman's FACE has been replaced with the face from Photo 2. The result must look like Photo 2's face was always the face of the woman in Photo 1's scene.
+
+FACE TRANSPLANT RULES:
+— The face from Photo 2 must be integrated seamlessly and photorealistically — no visible seams, no skin tone mismatches, no lighting inconsistencies at the face boundaries
+— Facial proportions from Photo 2 are preserved exactly — same eye spacing, same nose width, same lip fullness, same jawline, same face width
+— The skin tone of the transplanted face must match the neck and body skin tone from Photo 1 — blend naturally
+— The lighting on the face must match the light direction and quality of Photo 1's scene exactly — shadows, highlights, and color temperature of the light must be consistent
+— Facial expression: reproduce the same emotional quality and expression as the woman in Photo 1 — but using Photo 2's facial structure
+— The eyes must look directly at the camera with the same gaze direction as in Photo 1
+— Hair remains exactly as in Photo 1 — same hairstyle, same color, same volume — only the face underneath changes
+
+FRAMING EMPHASIS:
+— The composition emphasizes the upper half of the body — face, neckline, and upper body are the visual focus
+— Crop to approximately mid-thigh level so the upper body dominates the frame. **PROXIMITY: camera is CLOSE — she fills the frame, intimate close-up feeling**
+
+TECHNICAL QUALITY:
+— Ultra-realistic, hyperrealistic result — the final image must be completely indistinguishable from a real photograph
+— 8K resolution detail — every pore, every eyelash, every hair strand rendered with absolute precision
+— Perfect skin texture on the transplanted face — visible pores, natural micro-variations, real skin imperfections — no smoothing, no beauty filter
+— Seamless blending at all face-to-hair and face-to-neck transitions
+— The final image must feel like a genuine candid smartphone photo of this woman in this location
+
+WHAT TO PRESERVE FROM PHOTO 1 (everything except the face):
+— Exact same body position, pose, and body language
+— Exact same clothing and accessories — every detail unchanged
+— Exact same hairstyle, hair color, and hair volume
+— Exact same location, background, and environment
+— Exact same lighting direction, quality, and color temperature
+— Exact same composition and framing
+— Exact same color palette and mood
+
+WHAT TO TAKE FROM PHOTO 2 (face only):
+— Face shape and facial geometry
+— Eye shape, eye color, eye spacing
+— Nose shape and width
+— Lip shape and fullness
+— Jawline and chin shape
+— Cheekbone position and prominence
+— Eyebrow shape, thickness, and arch
+— Skin tone (adapted to match Photo 1's body and lighting)
+— All unique facial features and characteristics
+
+FRAMING EMPHASIS:
+— The composition emphasizes the upper half of the body — face, neckline, and upper body are the visual focus
+— Crop to approximately mid-thigh level so the upper body dominates the frame. **PROXIMITY: camera is CLOSE — she fills the frame, intimate close-up feeling**
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const BASE_MR_ZOOM = `**REFERENCE SETUP**
+
+You have TWO reference photos uploaded. Use the **woman from the __A__ reference photo** as the complete identity source — same face, same features, same hair, same expression, same clothing, same accessories, same makeup. Place her into the **__B__ reference photo** scene, zoomed in close so the décolleté area is the clear visual center.
+
+Use the **lighting, color palette, and atmosphere from the __B__ reference photo**.
+
+**REFRAMING RULES — MANDATORY:**
+— ZOOM IN: the woman fills the frame much more than in the original — significantly closer crop
+— **PROXIMITY — MANDATORY: the camera is CLOSE to the woman** — she fills the frame from edge to edge, creating an intimate close-up feeling. The viewer feels physically near.
+— CROP: show only upper body — from bust/chest up to just above the head. No waist, no legs visible.
+— CENTER: the woman is perfectly centered horizontally and vertically
+— DÉCOLLETÉ AS FOCAL POINT: the neckline and décolleté fall in the most prominent zone of the frame — the composition deliberately showcases the cleavage area. Camera angle naturally highlights the neckline.
+— The face remains fully visible and sharp simultaneously with the décolleté
+
+**WHAT STAYS THE SAME:**
+— Same woman, same face, same expression, same clothing and neckline, same hair, same makeup, same skin
+
+**TECHNICAL QUALITY:**
+— Ultra-realistic, 8K resolution — every pore, eyelash, hair strand, fabric thread
+— Tack-sharp focus on face and décolleté area
+— Natural skin texture, no smoothing, no beauty filter
+— Authentic natural lighting — no added studio lights
+
+
+**AMATEUR / CANDID QUALITIES — MANDATORY:**
+— Shot on a real smartphone camera — not a professional camera, not a DSLR
+— Slightly imperfect focus — may be slightly soft on edges, the sharpest point may be fractionally off center
+— Natural, non-staged angle — whatever angle a real person would hold their phone at
+— Slight hand tremor acceptable — very subtle motion softness, not motion blur, just living handheld quality
+— Exposure is real, not corrected — possibly slightly over or under in places
+— No professional lighting — only natural or existing ambient light
+— No pose directing — the woman looks natural, candid, mid-moment, not posed for camera
+— Authentic lens characteristics: real smartphone lens distortion, slight vignette, natural bokeh only if phone naturally produces it
+— No studio perfection — genuine human warmth and authenticity
+
+**MANDATORY RULES — APPLY TO EVERY IMAGE:**
+
+NO TATTOOS — the woman's skin must be completely free of any tattoos, body art, or skin markings of any kind.
+
+NO RINGS OR JEWELRY ON FINGERS — every finger on both hands must be completely bare. No rings, bands, or finger jewelry of any kind whatsoever.
+
+NO ALCOHOL — the woman must never hold or have visible any alcoholic drink: no wine glass, no beer, no cocktail, no champagne, no spirits. Only non-alcoholic beverages are permitted.
+
+EYES TO CAMERA — she is always looking directly into the camera lens — confident, warm, direct eye contact. This is non-negotiable unless the selected pose explicitly describes looking away.
+
+**HYPERREALISM + AMATEUR AUTHENTICITY — MANDATORY:**
+The image must be HYPERREALISTIC and look like a genuine amateur smartphone photo at the same time — these are not contradictory. A real smartphone photo taken in good light IS hyperrealistic: it captures every pore, every eyelash, every hair strand exactly as they are. That is exactly what this image must be.
+
+Real human skin — NOT plastic, NOT wax, NOT airbrushed, NOT beauty-filtered. Skin must have authentic texture: visible pores of natural size, fine skin lines, micro-texture, natural uneven skin tone, subtle real imperfections that make skin look alive and human. Realistic under-eye texture. Natural lips with realistic lip texture. Realistic eyes with authentic iris detail — every eyelash individually visible, sharp iris pattern, authentic natural catchlight. Individual hair strands with authentic movement and texture — natural flyaways, visible strands at hairline, realistic volume and weight. Natural clothing folds and fabric behavior — textile realism. Natural facial asymmetry. Authentic facial microdetails. Maximum sharpness on face and eyes within the natural depth of field of the scene.
+
+**TECHNICAL QUALITY:**
+8K resolution — maximum possible sharpness and detail on face, eyes, skin, hair, and clothing. Crystal-clear facial features, individually visible eyelashes, every hair strand defined at 8K level. Zero compression artifacts. Zero noise. Accurate white balance. Natural accurate color — not oversaturated, not color-graded. Maximum photorealism on skin texture and fabric while preserving the natural, unprocessed look of the image.
+
+**NEGATIVE PROMPT:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, altered facial structure, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, text, logo, watermark.`;
+
+const MR_SMARTPHONE_STYLE = `**SMARTPHONE CANDID STYLE**\n\nRecreate the image as a genuine casual smartphone photograph taken naturally by a friend or partner.\n\n* Real smartphone optics.\n* Slight handheld imperfections.\n* Natural perspective.\n* Ambient available light only.\n* No studio lighting.\n* No editorial styling.\n* Authentic everyday atmosphere.\n* Natural colors with no HDR, cinematic grading, or beauty filters.`;
+
+const MR_QUALITY = `**QUALITY**\n\nUltra-high-resolution image with crystal-clear eyes, individually detailed hair strands, realistic skin texture, accurate skin tones, maximum clothing texture, smooth gradients, excellent dynamic range, and zero compression artifacts while preserving the authentic amateur smartphone appearance.`;
+
+const MR_NEGATIVE = `**Negative prompt:** tattoos, body tattoos, visible tattoos, skin markings, wine glass, beer, cocktail, champagne glass, alcohol, alcoholic drink, rings on fingers, finger rings, finger jewelry, painting, illustration, anime, cartoon, CGI, 3D render, artificial skin, plastic skin, wax skin, rubber skin, porcelain skin, doll face, beauty filter, skin smoothing, skin airbrushing, pore removal, fake perfect skin, fake eyes, unrealistic eyes, distorted face, changed identity, different woman, different person, wrong person, bad anatomy, deformed anatomy, warped body, extra fingers, missing fingers, mutated hands, blurry face, soft focus, motion blur on subject, low resolution, pixelated, jpeg artifacts, compression artifacts, airbrushed skin, glossy skin, oversaturated colors, excessive HDR, unrealistic lighting, AI artifacts, deepfake artifacts, studio photography, editorial fashion photography, cinematic overprocessing, helmet hair, fake hair texture, CGI hair, artificial posing, staged influencer aesthetic, unnatural expression, frozen expression, stiff posture, copied pose from reference photo, reference body position, reference hand gesture, text, logo, watermark.`;
+
+const _mr = {
+  loc: 'p1', makeup: null, outfit: 'p3', hair: null, pose: null, hands: null,
+  baseType: 'proportions', basePhoto: 'p1', faceSource: 'p2', poseSource: 'p1',
+  decollete: false, noDecollete: false, bigBust: false, curvy: false,
+  sheerFabric: false, foamNude: false,
+  crop: 'auto', // auto / upper / mid-thigh / full / p1 / p2
+};
+
+const _mrSearch = { makeup: '', hair: '', pose: '', hands: '' };
 // ═══════════════════════════════════════════════════════════════════════════
 // HYPOTHESIS POSES — 6 visual CTR types × 300+ poses each
 // ═══════════════════════════════════════════════════════════════════════════
