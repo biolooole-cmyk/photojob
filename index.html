@@ -116820,20 +116820,15 @@ function renderMalePoseTab() {
   customPoseWrap.style.cssText = 'margin-bottom:10px;display:none;';
   customPoseWrap.innerHTML = `<textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
   cPoseCard.addEventListener('click', () => {
-    _male.pose = null;
-    el.querySelectorAll('.card').forEach(c => c.classList.remove('sel'));
-    cPoseCard.classList.add('sel');
-    customPoseWrap.style.display = 'block';
     const f = document.getElementById('custom-male-pose');
     if (f) { f.focus(); f.select(); }
-    updatePrompt();
   });
   el.appendChild(cPoseCard);
+  customPoseWrap.style.display = 'block';
   el.appendChild(customPoseWrap);
   const newMalePoseField = document.getElementById('custom-male-pose');
   if (savedPoseVal) {
     newMalePoseField.value = savedPoseVal;
-    if (cPoseVal) customPoseWrap.style.display = 'block';
   }
 
   // — Pose list — progressive rAF rendering —
