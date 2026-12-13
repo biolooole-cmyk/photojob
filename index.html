@@ -116807,19 +116807,33 @@ function renderMalePoseTab() {
   });
   el.appendChild(catRow);
 
-  // — Custom pose field inside el —
-  const customPoseWrap = document.createElement('div');
-  customPoseWrap.className = 'custom-block';
-  customPoseWrap.style.cssText = 'margin-bottom:10px;';
+  // — Custom pose card + field inside el —
   const existingMalePose = document.getElementById('custom-male-pose');
   const savedPoseVal = existingMalePose ? existingMalePose.value : '';
-  customPoseWrap.innerHTML = `<div class="custom-label">✏️ Свой вариант позы</div><textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
+  const cPoseCard = document.createElement('div');
+  const cPoseVal = savedPoseVal.trim();
+  cPoseCard.className = 'card custom-card' + (_male.pose === null && cPoseVal ? ' sel' : '');
+  cPoseCard.style.cssText = 'margin-bottom:6px;';
+  cPoseCard.innerHTML = '<div class="card-num">✏️ Свой вариант</div>Написать свой вариант позы в поле ниже';
+  const customPoseWrap = document.createElement('div');
+  customPoseWrap.className = 'custom-block';
+  customPoseWrap.style.cssText = 'margin-bottom:10px;display:none;';
+  customPoseWrap.innerHTML = `<textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
+  cPoseCard.addEventListener('click', () => {
+    _male.pose = null;
+    el.querySelectorAll('.card').forEach(c => c.classList.remove('sel'));
+    cPoseCard.classList.add('sel');
+    customPoseWrap.style.display = 'block';
+    const f = document.getElementById('custom-male-pose');
+    if (f) { f.focus(); f.select(); }
+    updatePrompt();
+  });
+  el.appendChild(cPoseCard);
   el.appendChild(customPoseWrap);
   const newMalePoseField = document.getElementById('custom-male-pose');
   if (savedPoseVal) {
     newMalePoseField.value = savedPoseVal;
-  } else if (newMalePoseField && !newMalePoseField.value.trim()) {
-    newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
+    if (cPoseVal) customPoseWrap.style.display = 'block';
   }
 
   // — Pose list — progressive rAF rendering —
