@@ -110600,7 +110600,7 @@ const VIDEO_DANCE_STYLES = [
 function toggleVideoDanceWindow() {
   const w = document.getElementById('videoDanceWindow');
   const isOpen = w.classList.toggle('open');
-  if (isOpen && !w._rendered) { renderStyleCards('videoDanceList', VIDEO_DANCE_STYLES, '#1a1028'); w._rendered = true; }
+  if (isOpen) { renderStyleCards('videoDanceList', VIDEO_DANCE_STYLES, '#1a1028'); w._rendered = true; }
 }
 
 function filterVideoDance() {
