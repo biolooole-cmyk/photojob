@@ -88417,6 +88417,7 @@ function _updatePrompt() {
   const finalPose   = (po    || '') + (cPose   ? ` ${cPose}`   : '');
   const finalCamera = (cam   || '') + (cCamera ? ` ${cCamera}` : '');
 
+  const isSelfieKind = pObj && (pObj.s === 'selfie' || pObj.s === 'selfie_stick');
   let prompt = BASE;
 
   // When a selfie pose is active — strip BASE framing overrides that contradict pose
@@ -88431,7 +88432,6 @@ function _updatePrompt() {
   prompt += `\n\nLOCATION & BACKGROUND: ${finalLoc}`;
 
   // FRAMING & SUBJECT EMPHASIS — always present
-  const isSelfieKind = pObj && (pObj.s === 'selfie' || pObj.s === 'selfie_stick');
   const SUBJECT_EMPHASIS = isSelfieKind
     ? `THE WOMAN IS THE ABSOLUTE MAIN SUBJECT AND THE ONLY FOCUS OF THE IMAGE. She is centered in the frame. All visual attention is entirely on her — her pose, expression, and body. The background is completely secondary and must never compete with her. SKIN: flawless, perfect, poreless skin — smooth, even-toned, luminous, naturally radiant. Zero blemishes, zero redness, zero uneven texture. Skin looks airbrushed-naturally-perfect, like the best version of real skin — not plastic, not filtered, but genuinely flawless and glowing.`
     : `THE WOMAN IS THE ABSOLUTE MAIN SUBJECT AND THE ONLY FOCUS OF THE IMAGE. She is positioned exactly in the CENTER of the frame — horizontally and vertically centered. The frame shows UPPER BODY ONLY: from waist or hips up, never below mid-thigh — legs are never visible. She is LOOKING DIRECTLY INTO THE CAMERA with a warm, genuine smile — confident, direct eye contact with the lens. All visual attention is entirely on her face, smile, expression, and upper body. The background is completely secondary and must never compete with her. She IS the image. SKIN: flawless, perfect, poreless skin — smooth, even-toned, luminous, naturally radiant. Zero blemishes, zero redness, zero uneven texture. Skin looks airbrushed-naturally-perfect, like the best version of real skin — not plastic, not filtered, but genuinely flawless and glowing.`;
