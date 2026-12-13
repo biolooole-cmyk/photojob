@@ -116812,7 +116812,7 @@ function renderMalePoseTab() {
   const savedPoseVal = existingMalePose ? existingMalePose.value : '';
   const cPoseCard = document.createElement('div');
   const cPoseVal = savedPoseVal.trim();
-  cPoseCard.className = 'card custom-card' + (_male.pose === null && cPoseVal ? ' sel' : '');
+  cPoseCard.className = 'card custom-card' + (_male.pose === 'custom' ? ' sel' : '');
   cPoseCard.style.cssText = 'margin-bottom:6px;';
   cPoseCard.innerHTML = '<div class="card-num">✏️ Свой вариант</div>Написать свой вариант позы в поле ниже';
   const customPoseWrap = document.createElement('div');
@@ -116820,8 +116820,13 @@ function renderMalePoseTab() {
   customPoseWrap.style.cssText = 'margin-bottom:10px;display:none;';
   customPoseWrap.innerHTML = `<textarea class="custom-inp" id="custom-male-pose" placeholder="${_MALE_CUSTOM_PH.pose}" oninput="updatePrompt()"></textarea>`;
   cPoseCard.addEventListener('click', () => {
-    const f = document.getElementById('custom-male-pose');
-    if (f) { f.focus(); f.select(); }
+    _male.pose = (_male.pose === 'custom') ? null : 'custom';
+    renderMalePoseTab();
+    updatePrompt();
+    if (_male.pose === 'custom') {
+      const f = document.getElementById('custom-male-pose');
+      if (f) { f.focus(); }
+    }
   });
   el.appendChild(cPoseCard);
   customPoseWrap.style.display = 'block';
