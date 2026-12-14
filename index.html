@@ -116790,14 +116790,20 @@ function renderMalePoseTab() {
     d.className = 'loc-item mr-src-card' + (_male.pose === src ? ' sel' : '');
     d.style.flex = '1';
     d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">с фото</span>`;
-    d.onclick = () => { _male.pose = (_male.pose === src) ? null : src; renderMalePoseTab(); updatePrompt(); };
+    d.onclick = () => {
+      if (_male.pose === src) { _male.pose = null; }
+      else { _male.pose = src; }
+      renderMalePoseTab(); updatePrompt();
+    };
     srcSec.appendChild(d);
   });
   el.appendChild(srcSec);
 
-  // — Category filter buttons —
+  const _pRefSel = _male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3';
+
+  // — Category filter buttons — hidden when photo-ref selected —
   const catRow = document.createElement('div');
-  catRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;';
+  catRow.style.cssText = 'display:flex;flex-wrap:wrap;gap:3px;margin-bottom:8px;' + (_pRefSel ? 'display:none;' : '');
   MALE_POSE_CATS.forEach(cat => {
     const btn = document.createElement('button');
     btn.className = 'mr-base-btn' + (window._malePoseCat === cat.k ? ' active' : '');
@@ -116839,7 +116845,9 @@ function renderMalePoseTab() {
     newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
   }
 
-  // — Pose list — progressive rAF rendering —
+  // — Pose list — hidden when photo-ref pose selected —
+  const _poseRefSelected = _male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3';
+  if (_poseRefSelected) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; return; }
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
   if (el._cancelMalePose) el._cancelMalePose();
   const ctrl = { cancelled: false };
