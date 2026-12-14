@@ -116791,15 +116791,15 @@ function renderMalePoseTab() {
     d.style.flex = '1';
     d.innerHTML = `${MALE_PHOTO_SRC[src].label}<span class="loc-cat">с фото</span>`;
     d.onclick = () => {
-      if (_male.pose === src) { _male.pose = null; }
-      else { _male.pose = src; }
+      if (_male.pose === src) { _male.pose = null; _male._poseRefActive = false; }
+      else { _male.pose = src; _male._poseRefActive = true; }
       renderMalePoseTab(); updatePrompt();
     };
     srcSec.appendChild(d);
   });
   el.appendChild(srcSec);
 
-  const _pRefSel = _male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3';
+  const _pRefSel = _male._poseRefActive === true;
 
   // — Category filter buttons — hidden when photo-ref selected —
   const catRow = document.createElement('div');
@@ -116845,9 +116845,8 @@ function renderMalePoseTab() {
     newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
   }
 
-  // — Pose list — hidden when photo-ref pose selected —
-  const _poseRefSelected = _male.pose === 'p1' || _male.pose === 'p2' || _male.pose === 'p3';
-  if (_poseRefSelected) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; return; }
+  // — Pose list — hidden when photo-ref pose explicitly selected —
+  if (_male._poseRefActive) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; return; }
   const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
   if (el._cancelMalePose) el._cancelMalePose();
   const ctrl = { cancelled: false };
@@ -116866,7 +116865,7 @@ function renderMalePoseTab() {
       card.innerHTML = '<div class="card-num">' + (pose.t || '') + '</div>' + _cleanedPoseN + '<button class="pose-copy-btn" title="Скопировать">📋</button>';
       card.querySelector('.pose-copy-btn').addEventListener('click', e => { e.stopPropagation(); navigator.clipboard.writeText(_cleanedPoseN).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); }); });
       card.title = pose.n;
-      card.onclick = () => { _male.pose = (_male.pose === pose.id) ? null : pose.id; renderMalePoseTab(); updatePrompt(); };
+      card.onclick = () => { _male.pose = (_male.pose === pose.id) ? null : pose.id; _male._poseRefActive = false; renderMalePoseTab(); updatePrompt(); };
       frag.appendChild(card);
     }
     el.appendChild(frag);
