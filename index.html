@@ -362,6 +362,10 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .style-win-close{background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.5);font-size:14px;cursor:pointer;color:#fff;padding:2px 8px;border-radius:6px;font-weight:700}
 .style-win-close:hover{background:rgba(255,255,255,.4)}
 .style-search-row{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border);flex-shrink:0}
+.vd-tabs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px 4px;border-bottom:1px solid var(--border);flex-shrink:0;background:#1a1028}
+.vd-tab{padding:4px 10px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.7);font-size:11px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.vd-tab:hover{background:rgba(255,255,255,0.1);color:#fff}
+.vd-tab.active{background:#fff;color:#1a1028;border-color:#fff;font-weight:600}
 .style-search{flex:1;padding:7px 10px;border:2px solid var(--border);border-radius:7px;font-size:12px;outline:none;background:#fff;color:var(--text)}
 .style-search:focus{border-color:#1a1a2e}
 .style-list{flex:1;overflow-y:auto;padding:8px 10px;background:#f8f8f8}
@@ -1119,6 +1123,18 @@ SKIN — MAXIMUM REALISM &amp; TEXTURE — MANDATORY: The skin must look like a 
   <div class="style-win-hdr" style="background:#1a1028">
     <span class="style-win-title">🎬 Видео — описания сцен и движений</span>
     <button class="style-win-close" onclick="toggleVideoDanceWindow()">✕</button>
+  </div>
+  <div class="vd-tabs" id="vdTabs">
+    <button class="vd-tab active" onclick="setVideoDanceTab(this,'все')">Все</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'танцы')">💃 Танцы</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'тренировка')">🏋️ Тренировка</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'кровать')">🛏️ Кровать</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'волосы')">💇 Волосы</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'соблазн')">🔥 Соблазн</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'селфи')">🤳 Селфи</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'питомец')">🐾 Питомец</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'еда')">☕ Кухня</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'прогулка')">🚶 Прогулка</button>
   </div>
   <div class="style-search-row">
     <input class="style-search" id="videoDanceSearch" type="text" placeholder="Поиск стиля..." oninput="filterVideoDance()">
@@ -111211,18 +111227,44 @@ const VIDEO_DANCE_STYLES = [
 {name:'Поцелуй 10. Финальный', tags:['соблазн', 'поцелуй', 'кровать', 'страсть'], desc:'Сидит на кровати — корпус развёрнут к камере. Смотрит в объектив — взгляд долгий. Одна ладонь касается щеки — другая поднимается к губам. Кончики всех пяти пальцев собираются вместе и прижимаются к губам — губы складываются — глаза прикрываются. Открывает глаза — смотрит прямо в камеру. Рука отрывается от губ — разворачивается к объективу — все пять пальцев раскрываются одновременно широко — будто раскрывает цветок прямо перед камерой. Рука зависает. Потом прижимается к сердцу — закрывает глаза — открывает — улыбается.'},
 {name:'Селфи на ходу 20. Импровизация', tags:['селфи','ходьба','свобода','ритм'], desc:'Идёт вперёд — рука с камерой выдвинута стабильно. Свободная рука начинает импровизировать в такт шагам: касается волос — проводит по шее — опускается к плечу — уходит в сторону. Пальцы щёлкают на каждый второй шаг. Рука поднимается вверх — машет кому-то — опускается. Корпус подхватывает: на ходу лёгкое покачивание — плечи поочерёдно идут вперёд. Голова покачивается в такт. Добавляет ногу: лёгкий подпрыгивающий шаг — ритм меняется. Смотрит в камеру — лицо расслабленное и довольное — идёт и наслаждается движением. Всё естественно и непринуждённо.'},
 ];
+let _vdActiveTab = 'все';
+
+function _vdTabData(tab) {
+  switch(tab) {
+    case 'танцы':     return VIDEO_DANCE_STYLES.filter(s => /^(\d+\.|[СC]\d+\.|Танец стоя|Смешной танец|Новогодний танец)/.test(s.name));
+    case 'тренировка':return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Тренировка'));
+    case 'кровать':   return VIDEO_DANCE_STYLES.filter(s => /^(На кровати|Сон |Лёжа|Мужчина лежит|Мужчина полулежит)/.test(s.name));
+    case 'волосы':    return VIDEO_DANCE_STYLES.filter(s => /^(Девушка с расчёск|Девушка причёс|Девушка играет с вол|Девушка сидит с вол|Девушка стоит|Образ )/.test(s.name));
+    case 'соблазн':   return VIDEO_DANCE_STYLES.filter(s => /^(Соблазн|Рубашка|Грудь|Поцелуй|Воздушный поцелуй|Девушка с рубашкой|С[1-9]\.)/.test(s.name));
+    case 'селфи':     return VIDEO_DANCE_STYLES.filter(s => /^(Селфи|Бег)/.test(s.name));
+    case 'питомец':   return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Питомец'));
+    case 'еда':       return VIDEO_DANCE_STYLES.filter(s => /^(Напиток|Кухня|Вода)/.test(s.name));
+    case 'прогулка':  return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Ходьба'));
+    default:          return VIDEO_DANCE_STYLES;
+  }
+}
+
+function setVideoDanceTab(btn, tab) {
+  _vdActiveTab = tab;
+  document.querySelectorAll('#vdTabs .vd-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('videoDanceSearch').value = '';
+  renderStyleCards('videoDanceList', _vdTabData(tab), '#1a1028');
+}
+
 function toggleVideoDanceWindow() {
   const w = document.getElementById('videoDanceWindow');
   const isOpen = w.classList.toggle('open');
-  if (isOpen) { renderStyleCards('videoDanceList', VIDEO_DANCE_STYLES, '#1a1028'); }
+  if (isOpen) { renderStyleCards('videoDanceList', _vdTabData(_vdActiveTab), '#1a1028'); }
 }
 
 function filterVideoDance() {
   const q = (document.getElementById('videoDanceSearch').value || '').toLowerCase().trim();
-  const data = q ? VIDEO_DANCE_STYLES.filter(s =>
+  const base = _vdTabData(_vdActiveTab);
+  const data = q ? base.filter(s =>
     s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) ||
     s.tags.some(t => t.includes(q))
-  ) : VIDEO_DANCE_STYLES;
+  ) : base;
   renderStyleCards('videoDanceList', data, '#1a1028');
 }
 
