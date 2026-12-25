@@ -111243,9 +111243,9 @@ function _vdTabData(tab) {
   switch(tab) {
     case 'танцы':     return VIDEO_DANCE_STYLES.filter(s => /^(\d+\.|[СC]\d+\.|Танец стоя|Смешной танец|Новогодний танец)/.test(s.name));
     case 'тренировка':return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Тренировка'));
-    case 'кровать':   return VIDEO_DANCE_STYLES.filter(s => /^(На кровати|Сон |Лёжа|Мужчина лежит|Мужчина полулежит)/.test(s.name));
+    case 'кровать':   return VIDEO_DANCE_STYLES.filter(s => /^(На кровати|Сон |Лёжа|Мужчина лежит|Мужчина полулежит|Соблазн на кровати|Поцелуй)/.test(s.name));
     case 'волосы':    return VIDEO_DANCE_STYLES.filter(s => /^(Девушка с расчёск|Девушка причёс|Девушка играет с вол|Девушка сидит с вол|Девушка стоит|Образ )/.test(s.name));
-    case 'соблазн':   return VIDEO_DANCE_STYLES.filter(s => /^(Соблазн|Рубашка|Грудь|Поцелуй|Воздушный поцелуй|Девушка с рубашкой|С[1-9]\.)/.test(s.name));
+    case 'соблазн':   return VIDEO_DANCE_STYLES.filter(s => /^(Соблазн|Рубашка|Грудь|Воздушный поцелуй|Девушка с рубашкой|С[1-9]\.)/.test(s.name));
     case 'селфи':     return VIDEO_DANCE_STYLES.filter(s => /^(Селфи|Бег)/.test(s.name));
     case 'питомец':   return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Питомец'));
     case 'еда':       return VIDEO_DANCE_STYLES.filter(s => /^(Напиток|Кухня|Вода)/.test(s.name));
