@@ -409,7 +409,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(-
 .space-window{left:calc(50% + 150px)}
 .outdoor-window{left:50%}
 .makeup-guide-window{left:50%}
-.video-dance-window{left:calc(50% - 170px);width:380px;max-height:520px}
+.video-dance-window{left:calc(50% - 240px);width:500px;max-height:700px}
 
 
 /* Responsive bottom bar */
@@ -1121,19 +1121,23 @@ SKIN — MAXIMUM REALISM &amp; TEXTURE — MANDATORY: The skin must look like a 
 <!-- VIDEO DANCE WINDOW -->
 <div class="style-window video-dance-window" id="videoDanceWindow">
   <div class="style-win-hdr" style="background:#1a1028">
-    <span class="style-win-title">🎬 Видео — описания сцен и движений</span>
+    <span class="style-win-title">🎬 Видео</span>
     <button class="style-win-close" onclick="toggleVideoDanceWindow()">✕</button>
   </div>
   <div class="vd-tabs" id="vdTabs">
     <button class="vd-tab active" onclick="setVideoDanceTab(this,'все')">Все</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'танцы')">💃 Танцы</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'движения')">🕺 Движения</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'тренировка')">🏋️ Тренировка</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'душ')">🚿 Душ</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'кровать')">🛏️ Кровать</button>
-    <button class="vd-tab" onclick="setVideoDanceTab(this,'волосы')">💇 Волосы</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'соблазн')">🔥 Соблазн</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'поцелуй')">💋 Поцелуй</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'флирт')">👙 Флирт</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'образ')">💇 Образ</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'селфи')">🤳 Селфи</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'питомец')">🐾 Питомец</button>
-    <button class="vd-tab" onclick="setVideoDanceTab(this,'еда')">☕ Кухня</button>
+    <button class="vd-tab" onclick="setVideoDanceTab(this,'кухня')">☕ Кухня</button>
     <button class="vd-tab" onclick="setVideoDanceTab(this,'прогулка')">🚶 Прогулка</button>
   </div>
   <div class="style-search-row">
@@ -111290,17 +111294,58 @@ const VIDEO_DANCE_STYLES = [
 let _vdActiveTab = 'все';
 
 function _vdTabData(tab) {
+  const all = VIDEO_DANCE_STYLES;
   switch(tab) {
-    case 'танцы':     return VIDEO_DANCE_STYLES.filter(s => /^(\d+\.|[СC]\d+\.|Танец стоя|Смешной танец|Новогодний танец)/.test(s.name));
-    case 'тренировка':return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Тренировка'));
-    case 'кровать':   return VIDEO_DANCE_STYLES.filter(s => /^(На кровати|Сон |Лёжа|Мужчина лежит|Мужчина полулежит|Соблазн на кровати|Поцелуй)/.test(s.name));
-    case 'волосы':    return VIDEO_DANCE_STYLES.filter(s => /^(Девушка с расчёск|Девушка причёс|Девушка играет с вол|Девушка сидит с вол|Девушка стоит|Образ )/.test(s.name));
-    case 'соблазн':   return VIDEO_DANCE_STYLES.filter(s => /^(Соблазн|Рубашка|Грудь|Воздушный поцелуй|Девушка с рубашкой|С[1-9]\.)/.test(s.name));
-    case 'селфи':     return VIDEO_DANCE_STYLES.filter(s => /^(Селфи|Бег)/.test(s.name));
-    case 'питомец':   return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Питомец'));
-    case 'еда':       return VIDEO_DANCE_STYLES.filter(s => /^(Напиток|Кухня|Вода)/.test(s.name));
-    case 'прогулка':  return VIDEO_DANCE_STYLES.filter(s => s.name.startsWith('Ходьба'));
-    default:          return VIDEO_DANCE_STYLES;
+    case 'танцы':     return all.filter(s => /^(\d+\.|Смешной танец|Новогодний танец)/.test(s.name));
+    case 'движения':  return all.filter(s => /^(Стоя \d|Сидя \d|Лёжа \d|Танец стоя)/.test(s.name));
+    case 'тренировка':return all.filter(s => s.name.startsWith('Тренировка'));
+    case 'душ':       return all.filter(s => /^Д\d+\./.test(s.name));
+    case 'кровать':   return all.filter(s => /^(На кровати|Сон |Мужчина лежит|Мужчина полулежит)/.test(s.name));
+    case 'соблазн':   return all.filter(s => /^Соблазн/.test(s.name));
+    case 'поцелуй':   return all.filter(s => /^(Поцелуй|Воздушный поцелуй)/.test(s.name));
+    case 'флирт':     return all.filter(s => /^(Рубашка|Грудь|С\d+\.)/.test(s.name));
+    case 'образ':     return all.filter(s => /^(Девушка|Образ )/.test(s.name));
+    case 'селфи':     return all.filter(s => /^(Селфи|Бег|Селфи-бег)/.test(s.name));
+    case 'питомец':   return all.filter(s => s.name.startsWith('Питомец'));
+    case 'кухня':     return all.filter(s => /^(Напиток|Кухня|Вода)/.test(s.name));
+    case 'прогулка':  return all.filter(s => s.name.startsWith('Ходьба'));
+    default: {
+      const grp = n => {
+        if (/^\d+\./.test(n))               return '01';
+        if (/^Смешной танец/.test(n))        return '02';
+        if (/^Новогодний танец/.test(n))     return '03';
+        if (/^Стоя \d/.test(n))              return '04';
+        if (/^Сидя \d/.test(n))              return '05';
+        if (/^Лёжа \d/.test(n))              return '06';
+        if (/^Танец стоя/.test(n))           return '07';
+        if (/^Тренировка/.test(n))           return '08';
+        if (/^Д\d+\./.test(n))              return '09';
+        if (/^На кровати/.test(n))           return '10';
+        if (/^Сон /.test(n))                 return '11';
+        if (/^Мужчина/.test(n))              return '12';
+        if (/^Соблазн на кровати/.test(n))   return '13';
+        if (/^Соблазн/.test(n))              return '14';
+        if (/^Поцелуй/.test(n))              return '15';
+        if (/^Воздушный поцелуй/.test(n))    return '16';
+        if (/^Рубашка/.test(n))              return '17';
+        if (/^Грудь/.test(n))                return '18';
+        if (/^С\d+\./.test(n))              return '19';
+        if (/^Девушка/.test(n))              return '20';
+        if (/^Образ /.test(n))               return '21';
+        if (/^Селфи/.test(n))                return '22';
+        if (/^Бег/.test(n))                  return '23';
+        if (/^Питомец/.test(n))              return '24';
+        if (/^Напиток/.test(n))              return '25';
+        if (/^Кухня/.test(n))                return '26';
+        if (/^Вода/.test(n))                 return '27';
+        if (/^Ходьба/.test(n))               return '28';
+        return '99';
+      };
+      return [...all].sort((a, b) => {
+        const ga = grp(a.name), gb = grp(b.name);
+        return ga < gb ? -1 : ga > gb ? 1 : 0;
+      });
+    }
   }
 }
 
