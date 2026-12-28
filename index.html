@@ -121587,7 +121587,16 @@ function renderMalePoseTab() {
     btn.className = 'mr-base-btn' + (window._malePoseCat === cat.k ? ' active' : '');
     btn.style.cssText = 'font-size:11px;padding:2px 7px;';
     btn.textContent = cat.l;
-    btn.onclick = () => { window._malePoseCat = cat.k; window._malePoseOffset = 0; renderMalePoseTab(); };
+    btn.onclick = () => {
+      window._malePoseCat = cat.k; window._malePoseOffset = 0;
+      // update active button styles without full re-render
+      catRow.querySelectorAll('.mr-base-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cardsContainer = document.getElementById('male-pose-cards');
+      if (cardsContainer && cardsContainer.closest('#poseList')?._renderMalePoseCards) {
+        cardsContainer.closest('#poseList')._renderMalePoseCards();
+      } else { renderMalePoseTab(); }
+    };
     catRow.appendChild(btn);
   });
   el.appendChild(catRow);
@@ -121623,57 +121632,66 @@ function renderMalePoseTab() {
     newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
   }
 
-  // — Search input —
+  // — Search input — created once; oninput only re-renders cards, not the whole tab —
   if (!_pRefSel) {
     const srchWrap = document.createElement('div');
     srchWrap.style.cssText = 'margin-bottom:8px;';
     const srchInp = document.createElement('input');
     srchInp.type = 'text';
+    srchInp.id = 'male-pose-search-inp';
     srchInp.className = 'search-inp';
     srchInp.style.cssText = 'width:100%;box-sizing:border-box;';
     srchInp.placeholder = '🔍 Поиск позы...';
     srchInp.value = window._malePoseSearch || '';
-    srchInp.oninput = () => { window._malePoseSearch = srchInp.value; window._malePoseOffset = 0; renderMalePoseTab(); };
+    srchInp.oninput = () => { window._malePoseSearch = srchInp.value; _renderMalePoseCards(); };
     srchWrap.appendChild(srchInp);
     el.appendChild(srchWrap);
-    // keep focus if was focused before re-render
-    if (document.activeElement && document.activeElement.className === 'search-inp') {
-      requestAnimationFrame(() => { srchInp.focus(); srchInp.setSelectionRange(srchInp.value.length, srchInp.value.length); });
-    }
   }
+
+  // — Cards container — stays stable; only its contents are replaced on search/filter —
+  const cardsEl = document.createElement('div');
+  cardsEl.id = 'male-pose-cards';
+  el.appendChild(cardsEl);
+
+  // — Pose card renderer — called on init, search change, and category change —
+  function _renderMalePoseCards() {
+    if (_male._poseRefActive) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; cardsEl.innerHTML = ''; return; }
+    const _maleQ = (window._malePoseSearch || '').trim().toLowerCase();
+    const _maleBase = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
+    const filtered = _maleQ ? _maleBase.filter(p => p.n.toLowerCase().includes(_maleQ) || (p.t || '').toLowerCase().includes(_maleQ)) : _maleBase;
+    if (cardsEl._cancelMalePose) cardsEl._cancelMalePose();
+    const ctrl = { cancelled: false };
+    cardsEl._cancelMalePose = () => { ctrl.cancelled = true; };
+    cardsEl.innerHTML = '';
+    const BATCH = 40;
+    let idx = 0;
+    function renderNext() {
+      if (ctrl.cancelled) return;
+      const frag = document.createDocumentFragment();
+      const end = Math.min(idx + BATCH, filtered.length);
+      for (; idx < end; idx++) {
+        const pose = filtered[idx];
+        const card = document.createElement('div');
+        card.className = 'card' + (_male.pose === pose.id ? ' sel' : '');
+        const _cleanedPoseN = _cleanMalePoseText(pose.n);
+        card.innerHTML = '<div class="card-num">' + (pose.t || '') + '</div>' + _cleanedPoseN + '<button class="pose-copy-btn" title="Скопировать">📋</button>';
+        card.querySelector('.pose-copy-btn').addEventListener('click', e => { e.stopPropagation(); navigator.clipboard.writeText(_cleanedPoseN).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); }); });
+        card.title = pose.n;
+        card.onclick = () => { _male.pose = (_male.pose === pose.id) ? null : pose.id; _male._poseRefActive = false; _renderMalePoseCards(); updatePrompt(); };
+        frag.appendChild(card);
+      }
+      cardsEl.appendChild(frag);
+      if (idx < filtered.length) requestAnimationFrame(renderNext);
+    }
+    requestAnimationFrame(renderNext);
+    const pzCnt = document.getElementById('pzCnt');
+    if (pzCnt) pzCnt.textContent = filtered.length + ' поз';
+  }
+  el._renderMalePoseCards = _renderMalePoseCards;
 
   // — Pose list — hidden when photo-ref pose explicitly selected —
   if (_male._poseRefActive) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; return; }
-  const _maleQ = (window._malePoseSearch || '').trim().toLowerCase();
-  const _maleBase = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
-  const filtered = _maleQ ? _maleBase.filter(p => p.n.toLowerCase().includes(_maleQ) || (p.t || '').toLowerCase().includes(_maleQ)) : _maleBase;
-  if (el._cancelMalePose) el._cancelMalePose();
-  const ctrl = { cancelled: false };
-  el._cancelMalePose = () => { ctrl.cancelled = true; };
-  const BATCH = 40;
-  let idx = 0;
-  function renderNext() {
-    if (ctrl.cancelled) return;
-    const frag = document.createDocumentFragment();
-    const end = Math.min(idx + BATCH, filtered.length);
-    for (; idx < end; idx++) {
-      const pose = filtered[idx];
-      const card = document.createElement('div');
-      card.className = 'card' + (_male.pose === pose.id ? ' sel' : '');
-      const _cleanedPoseN = _cleanMalePoseText(pose.n);
-      card.innerHTML = '<div class="card-num">' + (pose.t || '') + '</div>' + _cleanedPoseN + '<button class="pose-copy-btn" title="Скопировать">📋</button>';
-      card.querySelector('.pose-copy-btn').addEventListener('click', e => { e.stopPropagation(); navigator.clipboard.writeText(_cleanedPoseN).then(() => { e.target.textContent='✅'; setTimeout(()=>{e.target.textContent='📋';},1500); }); });
-      card.title = pose.n;
-      card.onclick = () => { _male.pose = (_male.pose === pose.id) ? null : pose.id; _male._poseRefActive = false; renderMalePoseTab(); updatePrompt(); };
-      frag.appendChild(card);
-    }
-    el.appendChild(frag);
-    if (idx < filtered.length) requestAnimationFrame(renderNext);
-  }
-  requestAnimationFrame(renderNext);
-
-  const pzCnt = document.getElementById('pzCnt');
-  if (pzCnt) pzCnt.textContent = filtered.length + ' поз';
+  _renderMalePoseCards();
 }
 
 function renderMaleBodyTab() {
