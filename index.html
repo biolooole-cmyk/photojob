@@ -87056,7 +87056,7 @@ function setMode(mode) {
   if (_maleStripEl) _maleStripEl.style.display = mode === 'male' ? 'flex' : 'none';
   // When leaving male mode — reset pose state
   if (mode !== 'male') {
-    window._malePoseCat = null; window._malePoseOffset = 0;
+    window._malePoseCat = null; window._malePoseOffset = 0; window._malePoseSearch = '';
   }
   // Switch custom-loc text between female and male versions
   const _customLocField = document.getElementById('custom-loc');
@@ -121623,9 +121623,30 @@ function renderMalePoseTab() {
     newMalePoseField.value = 'поза расслабленная, улыбается, мужчина повернут лицом в камеру';
   }
 
+  // — Search input —
+  if (!_pRefSel) {
+    const srchWrap = document.createElement('div');
+    srchWrap.style.cssText = 'margin-bottom:8px;';
+    const srchInp = document.createElement('input');
+    srchInp.type = 'text';
+    srchInp.className = 'search-inp';
+    srchInp.style.cssText = 'width:100%;box-sizing:border-box;';
+    srchInp.placeholder = '🔍 Поиск позы...';
+    srchInp.value = window._malePoseSearch || '';
+    srchInp.oninput = () => { window._malePoseSearch = srchInp.value; window._malePoseOffset = 0; renderMalePoseTab(); };
+    srchWrap.appendChild(srchInp);
+    el.appendChild(srchWrap);
+    // keep focus if was focused before re-render
+    if (document.activeElement && document.activeElement.className === 'search-inp') {
+      requestAnimationFrame(() => { srchInp.focus(); srchInp.setSelectionRange(srchInp.value.length, srchInp.value.length); });
+    }
+  }
+
   // — Pose list — hidden when photo-ref pose explicitly selected —
   if (_male._poseRefActive) { const pzCnt = document.getElementById('pzCnt'); if (pzCnt) pzCnt.textContent = ''; return; }
-  const filtered = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
+  const _maleQ = (window._malePoseSearch || '').trim().toLowerCase();
+  const _maleBase = window._malePoseCat === 'all' ? MALE_POSES : MALE_POSES.filter(p => p.c === window._malePoseCat);
+  const filtered = _maleQ ? _maleBase.filter(p => p.n.toLowerCase().includes(_maleQ) || (p.t || '').toLowerCase().includes(_maleQ)) : _maleBase;
   if (el._cancelMalePose) el._cancelMalePose();
   const ctrl = { cancelled: false };
   el._cancelMalePose = () => { ctrl.cancelled = true; };
